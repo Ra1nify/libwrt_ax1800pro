@@ -47,13 +47,19 @@ jobs:
     steps:
       - name: Free Disk Space
         run: |
-          sudo rm -rf /usr/local/lib/android || true
-          sudo rm -rf /usr/share/dotnet || true
-          sudo rm -rf /opt/ghc || true
-          sudo rm -rf /usr/local/.ghcup || true
-          sudo rm -rf /usr/share/swift || true
-          sudo rm -rf "${AGENT_TOOLSDIRECTORY:-/opt/hostedtoolcache}" || true
-          docker system prune -af || true
+          avail_gb=$(LC_ALL=C df --output=avail -BG / | tail -n 1 | tr -dc '0-9')
+          echo "Available disk before cleanup: ${avail_gb:-0} GB"
+          if [ "${avail_gb:-0}" -lt 60 ]; then
+            sudo rm -rf /usr/local/lib/android || true
+            sudo rm -rf /usr/share/dotnet || true
+            sudo rm -rf /opt/ghc || true
+            sudo rm -rf /usr/local/.ghcup || true
+            sudo rm -rf /usr/share/swift || true
+            sudo rm -rf "${AGENT_TOOLSDIRECTORY:-/opt/hostedtoolcache}" || true
+            docker system prune -af || true
+          else
+            echo "Skipping aggressive cleanup: at least 60 GB available."
+          fi
           df -hT
 
       - name: Checkout
