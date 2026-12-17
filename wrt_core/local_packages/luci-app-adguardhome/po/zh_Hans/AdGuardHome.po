@@ -1,0 +1,738 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-adguardhome 3.0.0-r6\n"
+"PO-Revision-Date: 2026-09-09 00:00+0800\n"
+"Last-Translator: terrytyc\n"
+"Language-Team: Chinese (Simplified)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+
+msgid "AdGuard Home"
+msgstr "AdGuard Home"
+
+msgid "Pending UCI changes detected. This page uses committed settings. DNS status may be unavailable until pending changes are applied or reverted."
+msgstr "检测到暂存的 UCI 更改。此页面显示已提交的设置。应用或撤销暂存更改前，DNS 接管状态可能无法确认。"
+
+msgid "Apply or revert pending AdGuard Home UCI changes before saving settings."
+msgstr "请先应用或撤销暂存的 AdGuard Home UCI 更改，再保存设置。"
+
+msgid "Settings unavailable. Saving is disabled."
+msgstr "无法读取设置，已禁用保存。"
+
+msgid "Unable to reset the settings form: %s"
+msgstr "无法重置设置表单：%s"
+
+msgid "Current settings are unavailable or invalid"
+msgstr "当前设置不可用或无效"
+
+msgid "Retry"
+msgstr "重试"
+
+msgid "The YAML update failed. The previous configuration and runtime were restored; check the plugin log."
+msgstr "YAML 更新失败，已恢复之前的配置和运行状态；请查看插件日志。"
+
+msgid "The YAML update failed and recovery did not complete. Check the plugin log and reload the current YAML before editing it again."
+msgstr "YAML 更新失败，恢复未完成。请查看插件日志，并重新载入当前 YAML 后再编辑。"
+
+msgid "The YAML update result could not be confirmed. Check the plugin log and reload the current YAML before editing it again."
+msgstr "无法确认 YAML 更新结果。请查看插件日志，并重新载入当前 YAML 后再编辑。"
+
+msgid "The YAML update was interrupted; reload the current YAML before editing it again"
+msgstr "YAML 更新任务已中断；请重新载入当前 YAML 后再编辑。"
+
+msgid "YAML was rejected or changed concurrently"
+msgstr "YAML 校验未通过，或配置已发生变化。"
+
+msgid "The YAML file or its location changed. Reload from disk before saving."
+msgstr "YAML 内容或工作目录已变更。请先备份草稿，再从磁盘重新载入后保存。"
+
+msgid "YAML changed since the credential dialog was opened"
+msgstr "打开账号窗口后，YAML 内容或工作目录已变更。请重新打开账号窗口。"
+
+msgid "Preparing account change…"
+msgstr "正在准备修改账号…"
+
+msgid "Syntax highlighting is off for large files or very long lines. Editing and validation remain available."
+msgstr "文件较大或单行过长，已关闭语法高亮。仍可编辑和校验。"
+
+msgid "Both modes keep AdGuardHome.yaml and the persistent data directory here."
+msgstr "两种模式都在这里保存 AdGuardHome.yaml 和持久化的 data 目录。"
+
+msgid "Choose how LAN DNS reaches AdGuard Home. The listening port is read from YAML."
+msgstr "选择 LAN DNS 接入 AdGuard Home 的方式，监听端口从 YAML 读取。"
+
+msgid "The listening port is read from YAML. For PassWall or PassWall2, use AdGuard Home as dnsmasq upstream. Redirecting port 53 may bypass either DNS routing or AdGuard Home, depending on rule order."
+msgstr "监听端口取自 YAML。使用 PassWall 或 PassWall2 分流时，建议选「作为 dnsmasq 上游」。重定向 53 端口可能绕过分流，也可能因其他规则先匹配而绕过 AdGuard Home。"
+
+msgid "Local mode uses the persistent directory directly. Memory mode copies data to a separate working directory in RAM. Live write-back keeps the service running. Concurrent changes or power loss can cause data loss."
+msgstr "本地模式直接使用持久目录。内存模式将 data 复制到内存中的独立工作目录。在线回写时服务继续运行，并发修改或断电可能导致数据丢失。"
+
+msgid "0 disables scheduled write-back. A normal stop or restart still writes data back. Use 60 minutes or longer to reduce flash wear."
+msgstr "0 关闭定时回写，正常停止或重启仍会回写。建议设为 60 分钟或更长，以减少闪存磨损。"
+
+msgid "Change AdGuard Home Account"
+msgstr "修改 AdGuard Home 登录账号"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Unsaved changes"
+msgstr "未保存"
+
+msgid "Load Template"
+msgstr "载入模板"
+
+msgid "Load Template changes only the editor. The active configuration stays unchanged until Validate, Save & Apply."
+msgstr "载入模板仅替换编辑内容，点击“校验、保存并应用”前不会修改运行配置。"
+
+msgid "Discard unsaved changes?"
+msgstr "放弃未保存的修改？"
+
+msgid "Reloading from disk will replace your unsaved editor text."
+msgstr "从磁盘重新载入将覆盖编辑器中未保存的内容。"
+
+msgid "Use Reload from disk before editing again."
+msgstr "请先点击“从磁盘重新载入”，再继续编辑。"
+
+msgid "Unable to load the YAML template: %s"
+msgstr "无法载入 YAML 模板：%s"
+
+msgid "Wrap lines"
+msgstr "自动换行"
+
+msgid "Grant permissions for the AdGuard Home LuCI app"
+msgstr "授予 AdGuard Home LuCI 应用权限"
+
+msgid "The core is provided and updated by the official adguardhome package. Default web login: admin / admin."
+msgstr "核心由官方 adguardhome 软件包提供和更新。默认网页登录用户名和密码为 admin / admin。"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "Service status"
+msgstr "服务状态"
+
+msgid "Storage mode"
+msgstr "运行模式"
+
+msgid "Memory"
+msgstr "内存模式"
+
+msgid "Local storage"
+msgstr "本地模式"
+
+msgid "Local storage (memory fallback)"
+msgstr "本地模式（内存模式回退）"
+
+msgid "Memory (next start)"
+msgstr "内存模式（下次启动生效）"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Running, query log protection paused. Reapply settings to recover."
+msgstr "运行中，查询日志空间保护已暂停。请重新应用设置以恢复保护。"
+
+msgid "Service monitoring is impaired. Automatic DNS fallback or query log protection may be unavailable. Check the system log."
+msgstr "服务监控异常，DNS 自动回退或查询日志保护可能不可用。请检查系统日志。"
+
+msgid "Not running"
+msgstr "未运行"
+
+msgid "Core version"
+msgstr "核心版本"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Open Web Interface"
+msgstr "打开 Web 管理界面"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Listening port"
+msgstr "监听端口"
+
+msgid "DNS redirect mode"
+msgstr "DNS 重定向模式"
+
+msgid "None"
+msgstr "无"
+
+msgid "Use AdGuard Home as dnsmasq upstream"
+msgstr "作为 dnsmasq 上游"
+
+msgid "Redirect port 53"
+msgstr "重定向 53 端口"
+
+msgid "Persistent directory"
+msgstr "持久目录"
+
+msgid "Verbose logging"
+msgstr "详细日志"
+
+msgid "Active working directory"
+msgstr "当前工作目录"
+
+msgid "Memory write-back interval (minutes)"
+msgstr "内存数据回写周期（分钟）"
+
+msgid "The memory write-back interval is invalid."
+msgstr "内存数据回写周期无效。"
+
+msgid "Enter 0 to disable periodic write-back, or a whole number from 1 to 10080."
+msgstr "请输入 0 以停用周期回写，或输入 1 到 10080 之间的整数。"
+
+msgid "The settings returned by the service are invalid."
+msgstr "服务返回的设置无效。"
+
+msgid "The server did not accept the settings update job."
+msgstr "服务器未接受设置更新任务。"
+
+msgid "The server rejected the settings update."
+msgstr "服务器拒绝了设置更新。"
+
+msgid "The settings update returned an unknown job state."
+msgstr "设置更新任务返回了未知状态。"
+
+msgid "The settings update is still running, but its status is temporarily unavailable: %s. Do not submit it again; reload this page later."
+msgstr "设置更新仍在运行，但暂时无法获取其状态：%s。请勿重复提交，稍后重新加载此页面。"
+
+msgid "The settings update is still running. Do not submit it again; reload this page later."
+msgstr "设置更新仍在运行。请勿重复提交，稍后重新加载此页面。"
+
+msgid "Unable to apply settings: %s"
+msgstr "无法应用设置：%s"
+
+msgid "Change Username and Password"
+msgstr "修改用户名及密码"
+
+msgid "Configuration changes applied."
+msgstr "配置已应用。"
+
+msgid "Current username"
+msgstr "当前用户名"
+
+msgid "New username"
+msgstr "新用户名"
+
+msgid "Leave empty to keep the current username"
+msgstr "留空则不修改当前用户名"
+
+msgid "Leave either field empty to keep it unchanged. A new password must contain at least 8 characters and no more than 72 UTF-8 bytes."
+msgstr "用户名或密码留空时将保持不变。新密码必须至少包含 8 个字符，且不超过 72 个 UTF-8 字节。"
+
+msgid "Enter a new username, a new password, or both."
+msgstr "请输入新用户名、新密码，或同时输入两者。"
+
+msgid "The username must be 1 to 64 characters and may contain only letters, numbers, dot, underscore, at sign, plus sign, or hyphen. It must start with a letter or number."
+msgstr "用户名必须为 1 到 64 个字符，只能包含字母、数字、点、下划线、@、加号或连字符，并且必须以字母或数字开头。"
+
+msgid "The username is unchanged and no new password was entered."
+msgstr "用户名没有变化，且未输入新密码。"
+
+msgid "The YAML user account is unavailable or ambiguous. Use the YAML editor to review the users section."
+msgstr "YAML 中的用户账号不可用或存在歧义，请在 YAML 编辑器中检查 users 段。"
+
+msgid "Unable to prepare the username or password change: %s"
+msgstr "无法准备用户名或密码修改：%s"
+
+msgid "The server did not accept the credential update job."
+msgstr "服务器未接受用户凭据更新任务。"
+
+msgid "The server rejected the credential update."
+msgstr "服务器拒绝了用户凭据更新。"
+
+msgid "Unable to change the username or password: %s"
+msgstr "无法修改用户名或密码：%s"
+
+msgid "The credential update returned an unknown job state."
+msgstr "用户凭据更新任务返回了未知状态。"
+
+msgid "The credential update is still running, but its status is temporarily unavailable: %s. Do not submit it again; reload this page later."
+msgstr "用户凭据更新仍在运行，但暂时无法获取其状态：%s。请勿重复提交，稍后重新加载此页面。"
+
+msgid "The credential update is still running. Do not submit it again; reload this page later."
+msgstr "用户凭据更新仍在运行。请勿重复提交，稍后重新加载此页面。"
+
+msgid "New password"
+msgstr "新密码"
+
+msgid "Confirm password"
+msgstr "确认密码"
+
+msgid "The two passwords do not match."
+msgstr "两次输入的密码不一致。"
+
+msgid "The password must contain at least 8 characters."
+msgstr "密码必须至少包含 8 个字符。"
+
+msgid "The password exceeds the 72-byte BCrypt limit."
+msgstr "密码超过 BCrypt 的 72 字节限制。"
+
+msgid "This field is required."
+msgstr "此字段为必填项。"
+
+msgid "Path must be absolute."
+msgstr "必须使用绝对路径。"
+
+msgid "Path must not exceed 4040 characters."
+msgstr "路径长度不能超过 4040 个字符。"
+
+msgid "The working directory must not be the filesystem root."
+msgstr "工作目录不能是文件系统根目录。"
+
+msgid "Path must not contain repeated slashes."
+msgstr "路径不能包含连续的斜杠。"
+
+msgid "Path must not end with a slash."
+msgstr "路径不能以斜杠结尾。"
+
+msgid "Path contains characters that are unsafe for the current service script."
+msgstr "路径包含当前服务脚本不接受的字符。"
+
+msgid "Path must not contain \".\" or \"..\" components."
+msgstr "路径不能包含“.”或“..”路径段。"
+
+msgid "Each path component must not exceed 255 characters."
+msgstr "每个路径段不能超过 255 个字符。"
+
+msgid "Runtime Log"
+msgstr "运行日志"
+
+msgid "View recent core and plugin messages from the system log. The newest entries are shown first, and this page is read-only."
+msgstr "查看系统日志中的近期核心和插件消息；最新记录显示在最上方，此页面为只读。"
+
+msgid "Lines:"
+msgstr "行数："
+
+msgid "%d lines"
+msgstr "%d 行"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "No log output."
+msgstr "暂无日志输出。"
+
+msgid "Refresh failed. Showing the previous result."
+msgstr "刷新失败，仍显示上次成功读取的结果。"
+
+msgid "Showing up to %d lines (%d returned)."
+msgstr "最多显示 %d 行（实际返回 %d 行）。"
+
+msgid "AdGuard Home Core Log"
+msgstr "AdGuard Home 核心日志"
+
+msgid "Plugin Runtime Log"
+msgstr "插件运行日志"
+
+msgid "Unable to read the AdGuard Home core log: %s"
+msgstr "无法读取 AdGuard Home 核心日志：%s"
+
+msgid "Unable to read the plugin runtime log: %s"
+msgstr "无法读取插件运行日志：%s"
+
+msgid "The log source response was invalid."
+msgstr "日志来源响应无效。"
+
+msgid "Unknown error"
+msgstr "未知错误"
+
+msgid "YAML Configuration"
+msgstr "YAML 配置"
+
+msgid "YAML must be nonempty, contain no NUL characters and fit within 512 KiB in UTF-8."
+msgstr "YAML 不能为空或包含 NUL 字符，按 UTF-8 编码后不能超过 512 KiB。"
+
+msgid "Edit the active AdGuard Home configuration file directly."
+msgstr "直接编辑当前生效的 AdGuard Home 配置文件。"
+
+msgid "Saving validates and atomically applies the YAML. A running service is restarted; a disabled service remains stopped."
+msgstr "保存时会校验并原子应用 YAML；服务原本运行时会重启，原本停用时会保持停用。"
+
+msgid "Validate, Save & Apply"
+msgstr "校验、保存并应用"
+
+msgid "Reload from disk"
+msgstr "从磁盘重新载入"
+
+msgid "The packaged YAML template is unavailable."
+msgstr "软件包自带的 YAML 模板不可用。"
+
+msgid "Unable to read the YAML configuration: %s"
+msgstr "无法读取 YAML 配置：%s"
+
+msgid "The YAML configuration is unavailable."
+msgstr "YAML 配置不可用。"
+
+msgid "Save YAML Configuration"
+msgstr "保存 YAML 配置"
+
+msgid "The configuration will be validated and applied atomically. A running service will restart; a disabled service will remain stopped. Continue?"
+msgstr "配置将接受校验并原子应用；服务原本运行时会重启，原本停用时会保持停用。是否继续？"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "The server rejected the YAML configuration. Check its syntax and protected settings."
+msgstr "服务器拒绝了 YAML 配置。请检查语法及受保护的设置。"
+
+msgid "Unable to save the YAML configuration: %s"
+msgstr "无法保存 YAML 配置：%s"
+
+msgid "The YAML configuration was saved and applied, but the editor could not reload it: %s. Refresh this page before editing again."
+msgstr "YAML 配置已保存并应用，但编辑器无法重新载入：%s。请刷新此页面后再继续编辑。"
+
+msgid "YAML was saved. The editor could not verify that the current path and content still match the saved file. Your draft has been kept."
+msgstr "YAML 已保存。无法确认当前文件的路径和内容是否仍与保存时一致，已为你保留草稿。"
+
+msgid "The server did not accept the YAML update job."
+msgstr "服务器未接受 YAML 更新任务。"
+
+msgid "The YAML update returned an unknown job state."
+msgstr "YAML 更新任务返回了未知状态。"
+
+msgid "The YAML update is still running, but its status is temporarily unavailable: %s. Do not submit it again; reload this page later."
+msgstr "YAML 更新仍在运行，但暂时无法获取其状态：%s。请勿重复提交，稍后重新加载此页面。"
+
+msgid "The YAML update is still running. Do not submit it again; reload this page later."
+msgstr "YAML 更新仍在运行。请勿重复提交，稍后重新加载此页面。"
+
+msgid "The YAML update outcome is unknown. Reload the page before editing it again."
+msgstr "YAML 更新结果未知。再次编辑前请重新加载页面。"
+
+msgid "The YAML update succeeded, but its result could not be verified. Reload the page before editing it again."
+msgstr "YAML 更新已成功，但无法验证其结果。再次编辑前请重新加载页面。"
+
+msgid "The current settings state is unknown. Reload this page before applying settings again."
+msgstr "当前设置状态未知。再次应用设置前请重新加载此页面。"
+
+msgid "The settings update outcome is unknown. Reload this page before applying settings again."
+msgstr "设置更新结果未知。再次应用设置前请重新加载此页面。"
+
+msgid "The settings update request may have reached the router, but its result could not be read: %s. Reload this page before applying settings again."
+msgstr "设置更新请求可能已到达路由器，但无法读取结果：%s。再次应用设置前请重新加载此页面。"
+
+msgid "The server accepted the settings update job but did not return a valid status token. Reload this page before applying settings again."
+msgstr "服务器已接受设置更新任务，但未返回有效的状态令牌。再次应用设置前请重新加载此页面。"
+
+msgid "The settings update succeeded, but its result could not be verified. Reload this page before applying settings again."
+msgstr "设置更新已成功，但无法验证结果。再次应用设置前请重新加载此页面。"
+
+msgid "The settings update finished, but the page could not reload its result: %s. Reload this page before applying settings again."
+msgstr "设置更新已结束，但页面无法重新载入结果：%s。再次应用设置前请重新加载此页面。"
+
+msgid "Applying configuration changes…"
+msgstr "正在应用配置…"
+
+msgid "Loading the template will replace your unsaved editor text."
+msgstr "载入模板将替换尚未保存的编辑内容。"
+
+msgid "The memory write-back outcome is unknown."
+msgstr "内存回写结果未知。"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Not ready"
+msgstr "未就绪"
+
+msgid "Not required"
+msgstr "无需接管"
+
+msgid "DNS integration"
+msgstr "DNS 集成状态"
+
+msgid "Writes back only the currently running data; unsaved settings are not applied."
+msgstr "仅回写当前运行的 data，不应用尚未保存的设置。"
+
+msgid "Write back now"
+msgstr "立即回写"
+
+msgid "Plugin version"
+msgstr "插件版本"
+
+msgid "The current settings state is unknown. Reload this page before writing back memory data."
+msgstr "当前设置状态未知。回写内存数据前请重新加载此页面。"
+
+msgid "Writing memory data back…"
+msgstr "正在回写内存数据…"
+
+msgid "The server did not accept the memory write-back job."
+msgstr "服务器未接受内存回写任务。"
+
+msgid "The memory write-back returned an unknown job state."
+msgstr "内存回写任务返回了未知状态。"
+
+msgid "The memory write-back status is temporarily unavailable: %s"
+msgstr "暂时无法获取内存回写状态：%s"
+
+msgid "The memory write-back is still running."
+msgstr "内存回写仍在进行。"
+
+msgid "The server rejected the memory write-back."
+msgstr "服务器拒绝了内存回写。"
+
+msgid "Memory data written back."
+msgstr "内存数据已回写。"
+
+msgid "Unable to write back memory data: %s"
+msgstr "无法回写内存数据：%s"
+
+msgid "Reload this page before trying again."
+msgstr "请重新加载此页面后再试。"
+
+msgid "The memory write-back outcome is unknown. Reload this page before trying again."
+msgstr "内存回写结果未知。请重新加载此页面后再试。"
+
+msgid "Choose a dedicated working directory, not a system directory."
+msgstr "请选择独立的工作目录，不要使用系统目录本身。"
+
+msgid "The username or password update outcome is unknown. The request may have reached the router, but its response could not be read: %s. Reload this page before making any other change."
+msgstr "用户名或密码的修改结果未知。请求可能已到达路由器，但无法读取响应：%s。请重新加载此页面后再进行其他修改。"
+
+msgid "The username or password update outcome is unknown. The server accepted the update job but did not return a valid status token. Reload this page before making any other change."
+msgstr "用户名或密码的修改结果未知。服务器已接受任务，但未返回有效的状态令牌。请重新加载此页面后再进行其他修改。"
+
+msgid "The username or password update outcome is unknown. Reload this page before making any other change."
+msgstr "用户名或密码的修改结果未知。请重新加载此页面后再进行其他修改。"
+
+#. Keep the previous settings text for browsers still using the 3.6 overview.js.
+msgid "Working directory"
+msgstr "工作目录"
+
+msgid "Persistent data and AdGuardHome.yaml are stored in this directory."
+msgstr "持久化数据和 AdGuardHome.yaml 保存在此目录。"
+
+msgid "Run from memory"
+msgstr "从内存运行"
+
+msgid "Only data is copied to RAM; the core executable and YAML stay in place. Live write-back does not restart services and cannot guarantee consistency during concurrent changes or power loss."
+msgstr "仅将 data 目录复制到内存，核心程序和 YAML 文件保留在原处。在线回写不会重启服务，并发修改或断电时无法保证数据一致性。"
+
+msgid "Active storage"
+msgstr "当前运行模式"
+
+msgid "Persistent storage"
+msgstr "本地模式"
+
+msgid "Persistent storage (memory fallback)"
+msgstr "本地模式（内存模式回退）"
+
+msgid "Persistent storage (memory on next start)"
+msgstr "本地模式（下次启动使用内存模式）"
+
+#. Fixed rpcd messages translated by the views at the point of display.
+msgid "Settings changed since the page was loaded"
+msgstr "页面载入后设置已变更。请刷新页面后重试。"
+
+msgid "Settings were rejected or changed concurrently"
+msgstr "设置未通过校验，或已被其他操作修改。"
+
+msgid "Settings were not applied. Free persistent storage space or inodes for RAM write-back, then retry."
+msgstr "设置未应用。持久盘可用空间或文件节点不足，无法完成内存数据回写。请释放空间或清理多余文件后重试。"
+
+msgid "RAM write-back failed. The previous settings and service were restored. Check the log and retry write-back before rebooting."
+msgstr "内存数据回写失败，已恢复原设置和服务。请检查日志，重新回写成功后再重启设备。"
+
+msgid "The settings update was interrupted; reload the current settings before editing them again"
+msgstr "设置更新已中断。请重新载入当前设置后再编辑。"
+
+msgid "Invalid settings"
+msgstr "设置无效。"
+
+msgid "Invalid or missing settings revision"
+msgstr "设置的版本标识无效或缺失。"
+
+msgid "Another operation is already in progress; wait for it to finish before forcing a restart"
+msgstr "已有操作正在进行。请等待操作完成后再强制重启。"
+
+msgid "Unable to start the requested operation"
+msgstr "无法启动请求的操作。"
+
+msgid "RAM data is not currently running"
+msgstr "当前未使用内存模式。"
+
+msgid "The write-back was interrupted; refresh the page before trying again"
+msgstr "回写已中断。请刷新页面后重试。"
+
+msgid "Write-back failed or RAM data is no longer running; check the plugin log"
+msgstr "回写失败，或内存模式已停止。请查看插件日志。"
+
+msgid "The YAML user account is unavailable or ambiguous"
+msgstr "无法确定 YAML 中的用户账号。请在 YAML 编辑器中检查 users 段。"
+
+msgid "No username or password change was requested"
+msgstr "用户名和密码均未修改。"
+
+msgid "Cannot change the username while multiple YAML user accounts are configured; change only the password or use the YAML editor"
+msgstr "YAML 中配置了多个用户账号，此处只能修改密码。请在 YAML 编辑器中修改用户名。"
+
+msgid "Unable to open the system log reader"
+msgstr "无法启动系统日志读取程序。"
+
+msgid "Unable to read the system log"
+msgstr "无法读取系统日志。"
+
+msgid "The system log reader exited unsuccessfully"
+msgstr "系统日志读取程序异常退出。"
+
+msgid "The system log reader returned invalid output"
+msgstr "系统日志读取程序返回的内容无效。"
+
+msgid "YAML configuration is unavailable"
+msgstr "无法读取 YAML 配置。"
+
+msgid "The packaged YAML template is unavailable or unsafe"
+msgstr "随软件包提供的 YAML 模板不可用或未通过安全检查。"
+
+msgid "Invalid YAML content"
+msgstr "YAML 内容无效。"
+
+msgid "Configuration changes and RAM write-back are unavailable during package maintenance"
+msgstr "软件包维护期间暂时无法保存设置、更新 YAML 或回写内存数据。"
+
+msgid "A settings update is in progress. Try again shortly."
+msgstr "正在应用设置。请稍后重试。"
+
+msgid "RAM write-back is in progress. Try again shortly."
+msgstr "正在回写内存数据。请稍后重试。"
+
+msgid "A YAML update is in progress. Try again shortly."
+msgstr "正在更新 YAML。请稍后重试。"
+
+msgid "Another operation is in progress. Try again shortly."
+msgstr "其他操作正在进行。请稍后重试。"
+
+msgid "The plugin is busy. Try again shortly."
+msgstr "插件正忙。请稍后重试。"
+
+msgid "Unable to recover the interrupted operation record"
+msgstr "无法恢复已中断的操作记录。"
+
+msgid "A previous operation was interrupted. Reload the page before trying again."
+msgstr "上一次操作已中断。请刷新页面后重试。"
+
+msgid "YAML update job is unavailable"
+msgstr "无法获取 YAML 更新任务。"
+
+msgid "Settings update job is unavailable"
+msgstr "无法获取设置更新任务。"
+
+msgid "Write-back update job is unavailable"
+msgstr "无法获取回写任务。"
+
+msgid "AdGuard Home status is temporarily unavailable"
+msgstr "暂时无法获取 AdGuard Home 状态。"
+
+msgid "Unable to schedule AdGuard Home status"
+msgstr "无法启动 AdGuard Home 状态查询任务。"
+
+msgid "Invalid force restart flag"
+msgstr "强制重启选项无效。"
+
+msgid "Unable to allocate a settings update token"
+msgstr "无法为设置更新任务生成令牌。"
+
+msgid "Unable to allocate a write-back token"
+msgstr "无法为内存回写任务生成令牌。"
+
+msgid "Invalid username"
+msgstr "用户名无效。"
+
+msgid "Invalid BCrypt password hash"
+msgstr "BCrypt 密码哈希值无效。"
+
+msgid "Invalid username or BCrypt password hash"
+msgstr "用户名或 BCrypt 密码哈希值无效。"
+
+msgid "Web Crypto getRandomValues() is required for bcrypt salt generation"
+msgstr "浏览器不支持 Web Crypto 的 getRandomValues()，无法为 BCrypt 生成随机盐值。"
+
+msgid "Invalid or missing YAML revision"
+msgstr "YAML 的版本标识无效或缺失。"
+
+msgid "Operation records are unavailable"
+msgstr "无法访问操作记录。"
+
+msgid "Operation records failed validation"
+msgstr "操作记录未通过安全检查。"
+
+msgid "The package maintenance marker failed validation"
+msgstr "软件包维护标记未通过安全检查。"
+
+msgid "The shared operation lock is unavailable"
+msgstr "无法访问共享操作锁文件。"
+
+msgid "The shared operation lock failed validation"
+msgstr "共享操作锁文件未通过安全检查。"
+
+msgid "Unable to secure the shared operation lock"
+msgstr "无法为共享操作锁文件设置所有者或访问权限。"
+
+msgid "Unable to acquire the shared operation lock"
+msgstr "无法获取共享操作锁。"
+
+msgid "Unable to create an operation record"
+msgstr "无法创建操作记录。"
+
+msgid "Unable to archive the completed operation"
+msgstr "无法归档已完成的操作记录。"
+
+msgid "Unable to remove old operation records"
+msgstr "无法清理旧的操作记录。"
+
+msgid "Unsafe YAML staging path"
+msgstr "YAML 配置临时文件的路径未通过安全检查。"
+
+msgid "Unsafe YAML staging file"
+msgstr "YAML 配置临时文件未通过安全检查。"
+
+msgid "Unable to stage YAML configuration"
+msgstr "无法将 YAML 配置写入临时文件。"
+
+msgid "Unable to flush staged YAML configuration"
+msgstr "无法将缓冲区中的 YAML 配置写入临时文件。"
+
+msgid "Unable to hold staged YAML configuration"
+msgstr "无法以只读方式打开 YAML 配置临时文件。"
+
+msgid "Unable to close writable YAML staging handle"
+msgstr "无法关闭 YAML 配置临时文件的写入句柄。"
+
+msgid "Unsafe YAML update descriptors"
+msgstr "YAML 更新使用的文件描述符未通过安全检查。"
+
+msgid "Unable to start YAML update transaction"
+msgstr "无法启动 YAML 更新事务。"
+
+msgid "YAML update transaction failed"
+msgstr "YAML 更新事务失败。"
+
+msgid "Unable to recover interrupted YAML update state"
+msgstr "无法恢复已中断的 YAML 更新任务状态。"
+
+msgid "Unable to recover interrupted settings update state"
+msgstr "无法恢复已中断的设置更新任务状态。"
+
+msgid "Unable to recover interrupted write-back update state"
+msgstr "无法恢复已中断的内存回写任务状态。"
+
+msgid "Unable to release YAML update lock"
+msgstr "无法释放 YAML 更新锁。"
+
+msgid "Unable to release settings update lock"
+msgstr "无法释放设置更新锁。"
+
+msgid "Unable to release write-back update lock"
+msgstr "无法释放内存回写锁。"

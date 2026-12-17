@@ -1,0 +1,22 @@
+# Build outputs
+firmware/
+libwrt/
+action_build/
+repo_flag
+
+# Editor / OS
+*.swp
+*~
+.vscode/
+.DS_Store
+
+# Local environment and tooling
+.env
+.clineignore
+.taskmaster/
+.sisyphus/
+.omo/
+AGENTS.md
+
+# Personal/device-specific customizations (never shipped)
+dev/

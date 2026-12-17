@@ -1,0 +1,35 @@
+{
+	"ha-full": {
+		"description": "Full ubus access for HA OpenWrt integration (root sessions)",
+		"read": {
+			"file": {
+				"/proc/*": [ "read" ],
+				"/proc/stat": [ "read" ],
+				"/proc/sys/net/netfilter/nf_conntrack_count": [ "read" ],
+				"/sys/class/hwmon/*": [ "list", "read" ],
+				"/sys/class/thermal/*": [ "list", "read" ],
+				"/tmp/dhcp.leases": [ "read" ]
+			},
+			"ubus": {
+				"session": [ "list", "access" ],
+				"system": [ "info", "board" ],
+				"network": [ "get_proto_handlers" ],
+				"network.device": [ "status" ],
+				"network.interface": [ "dump", "status" ],
+				"network.wireless": [ "status" ],
+				"luci-rpc": [ "getBoardJSON", "getHostHints", "getNetworkDevices", "getWirelessDevices", "getDHCPLeases", "getDUIDHints" ],
+				"service": [ "list" ],
+				"iwinfo": [ "devices", "info", "assoclist", "freqlist", "countrylist", "txpowerlist" ],
+				"hostapd.*": [ "get_clients", "get_hosts", "status", "get_capabilities" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"session": [ "destroy" ],
+				"system": [ "reboot" ],
+				"iwinfo": [ "scan" ],
+				"hostapd.*": [ "del_client" ]
+			}
+		}
+	}
+}
