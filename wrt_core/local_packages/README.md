@@ -15,8 +15,7 @@ copies of packages that also exist here are deleted by
 
 | Package | Source | Snapshot commit | Notes |
 |---|---|---|---|
-| `adguardhome` | kenzok8/small-package (`adguardhome/`) | `c2d19aec07c25bd28d06ed1370eeb900532cd471` | core binary downloaded by its Makefile at build time; vendored but NOT selected (not preinstalled) |
-| `luci-app-adguardhome` | terrytyc/luci-app-adguardhome (`luci-app-adguardhome/`) | `caaa1d23f8af368b1bbee038b26590428864f9ae` | the commit the 2026-12-16 baseline build used (3.8.18); upstream later force-pushed `5042de65` (3.8.19), intentionally not taken. `tests/` pruned; vendored but NOT selected (not preinstalled) |
+| `luci-app-adguardhome` | stevenjoezhang/luci-app-adguardhome (`luci-app-adguardhome/`) | `27d7beecc308f02c6d6f0a9c68420f531c9268d4` (v1.21) | fork of kongfl888; LuCI-only, core downloaded at runtime via the LuCI page. `.github`, `screenshots`, READMEs pruned; baked: `+luci-compat` added to `LUCI_DEPENDS`; `exchange` redirect status no longer resets to 0 when dnsmasq already left port 53; `upprotect` placeholders (`$binpath`) resolved after path variables are loaded. Core `adguardhome` package is NOT vendored and NOT preinstalled |
 | `nikki` | nikkinikki-org/OpenWrt-nikki (`nikki/`) | `2f47af550bc2562f103b4966f494e456b0e0b931` | |
 | `luci-app-nikki` | nikkinikki-org/OpenWrt-nikki (`luci-app-nikki/`) | `2f47af550bc2562f103b4966f494e456b0e0b931` | |
 | `mihomo-meta` | nikkinikki-org/OpenWrt-nikki (`mihomo-meta/`) | `2f47af550bc2562f103b4966f494e456b0e0b931` | core binary downloaded by its Makefile |

@@ -15,8 +15,8 @@ remove_uhttpd_dependency() {
 
 verify_selected_packages() {
     local config_path="$BUILD_ROOT/.config"
-    local required="wpad-mesh-mbedtls leigod-oss-core nikki luci-app-nikki mihomo-meta luci-theme-alpha luci-app-alpha-config luci-app-leigod luci-i18n-leigod-zh-cn luci-app-ksmbd ksmbd-server block-mount dnsmasq-full firewall4 kmod-tun kmod-ipt-tproxy kmod-nft-tproxy kmod-nf-tproxy kmod-nft-socket kmod-nft-compat ipset iptables-nft iptables-mod-tproxy ip-full conntrack ucode curl libpcap luci-app-bandix bandix"
-    local forbidden="wpad-openssl wpad-mesh-openssl"
+    local required="wpad-mesh-mbedtls leigod-oss-core nikki luci-app-nikki mihomo-meta luci-theme-alpha luci-app-alpha-config luci-app-leigod luci-i18n-leigod-zh-cn luci-app-adguardhome luci-i18n-adguardhome-zh-cn luci-app-ksmbd ksmbd-server block-mount dnsmasq-full firewall4 kmod-tun kmod-ipt-tproxy kmod-nft-tproxy kmod-nf-tproxy kmod-nft-socket kmod-nft-compat ipset iptables-nft iptables-mod-tproxy ip-full conntrack ucode curl libpcap luci-app-bandix bandix"
+    local forbidden="wpad-openssl wpad-mesh-openssl adguardhome"
     local pkg missing="" bad=""
 
     for pkg in $required; do

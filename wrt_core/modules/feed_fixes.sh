@@ -2,7 +2,8 @@
 # feed 软件包源码与依赖修正。
 
 remove_unwanted_packages() {
-    # Only remove upstream feed copies that shadow vendored/local packages;
+    # Only remove upstream feed copies that shadow vendored/local packages
+    # or must stay out of the image (the AdGuard Home core is LuCI-only here);
     # unrelated feed packages are never installed by install_feeds.
     local luci_packages=(
         "luci-app-adguardhome" "luci-app-diskman"
