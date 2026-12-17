@@ -26,6 +26,9 @@ fi
 
 FEEDS_CONF="feeds.conf.default"
 THEME_SET="alpha"
+# Default LAN address seeded into config_generate. Override at build time
+# by setting the LAN_ADDR environment variable (device .ini or CI env).
+LAN_ADDR="${LAN_ADDR:-192.168.1.1}"
 
 
 # 按静态职责加载模块，执行顺序仍由本脚本统一控制。
@@ -69,6 +72,7 @@ stage_pre_install_source_fixes() {
     fix_miniupnpd
     update_golang
     fix_mk_def_depends
+    update_default_lan_addr
 
     remove_something_nss_kmod
     update_ath11k_fw

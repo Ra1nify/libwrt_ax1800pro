@@ -3,6 +3,9 @@
 hotplug_mode=0
 wifi_config_changed=0
 created_radios=""
+WIFI_SSID_24G='LiBwrt_2.4G'
+WIFI_SSID_5G='LiBwrt_5G'
+WIFI_PASSWORD='Qualcomm'
 if [ "${1:-}" = "--hotplug" ]; then
 	hotplug_mode=1
 	shift
@@ -90,8 +93,8 @@ EOF
 }
 
 jdc_ax1800_pro_wifi_cfg() {
-	configure_wifi 0 149 HE80 20 'JDC_AX1800PRO_5G' '12345678'
-	configure_wifi 1 1 HE20 20 'JDC_AX1800PRO' '12345678'
+	configure_wifi 0 149 HE80 20 "$WIFI_SSID_5G" "$WIFI_PASSWORD"
+	configure_wifi 1 1 HE20 20 "$WIFI_SSID_24G" "$WIFI_PASSWORD"
 }
 
 case "${board_name}" in

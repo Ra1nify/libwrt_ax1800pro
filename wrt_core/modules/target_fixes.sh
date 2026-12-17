@@ -18,6 +18,14 @@ fix_mk_def_depends() {
     fi
 }
 
+update_default_lan_addr() {
+    local cfg_path="$BUILD_DIR/package/base-files/files/bin/config_generate"
+    [ -n "${LAN_ADDR:-}" ] || return 0
+    if [ -f "$cfg_path" ]; then
+        sed -i "s|192\.168\.[0-9]*\.[0-9]*|${LAN_ADDR}|g" "$cfg_path"
+    fi
+}
+
 remove_something_nss_kmod() {
     local ipq_mk_path="$BUILD_DIR/target/linux/qualcommax/Makefile"
     local ipq60_mk="$BUILD_DIR/target/linux/qualcommax/ipq60xx/target.mk"

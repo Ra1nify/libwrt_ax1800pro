@@ -64,6 +64,12 @@ REPO_BRANCH=${REPO_BRANCH:-main}
 BUILD_DIR=$(read_ini_by_key "BUILD_DIR")
 COMMIT_HASH=$(read_ini_by_key "COMMIT_HASH")
 COMMIT_HASH=${COMMIT_HASH:-none}
+if [[ -z "${LAN_ADDR:-}" ]]; then
+    LAN_ADDR=$(read_ini_by_key "LAN_ADDR")
+    if [[ -n "$LAN_ADDR" ]]; then
+        export LAN_ADDR
+    fi
+fi
 
 resolve_config_fragments
 
