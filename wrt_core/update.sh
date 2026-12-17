@@ -78,12 +78,9 @@ stage_pre_install_source_fixes() {
     set_build_signature
     update_nss_diag
     update_dnsmasq_conf
-    add_backup_info_to_sysupgrade
-    add_quickfile
     set_nginx_default_config
     update_uwsgi_limit_as
     update_nginx_ubus_module
-    install_local_packages
 }
 
 stage_feeds_install() {
@@ -96,6 +93,10 @@ stage_post_install_package_fixes() {
     update_script_priority
     fix_netfilter_kmod_clash
     fix_quectel_cm
+    # Local packages land after feeds install so the pre-symlink metadata
+    # scan does not report their feed dependencies as missing.
+    install_local_packages
+    add_quickfile
 }
 
 main() {

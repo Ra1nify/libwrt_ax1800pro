@@ -5,9 +5,11 @@ snapshot; refresh deliberately by re-copying at a chosen commit, re-applying
 the baked edits listed here, and updating this table plus the pinned feeds in
 `../ci/feeds.conf.default.pinned` (and `COMMIT_HASH` in the device `.ini`).
 
-Install path: `install_local_packages` copies each top-level directory here
-into `package/` before `feeds install`. Upstream feed copies of packages that
-also exist here are deleted by `remove_unwanted_packages`.
+Install path: `install_feeds` installs only the feed packages needed by this
+device, then `install_local_packages` copies each top-level directory here
+into `package/` (after feeds install, before `make defconfig`). Upstream feed
+copies of packages that also exist here are deleted by
+`remove_unwanted_packages` before the feed index is rebuilt.
 
 ## Snapshots in this directory
 
@@ -21,7 +23,7 @@ also exist here are deleted by `remove_unwanted_packages`.
 | `luci-theme-alpha` | derisamedia/luci-theme-alpha | `16e0c038c09421236319a4cc369a1f3fc98e1ef4` | root screenshots (`ss*.png`, `mobileview*.png`) and `.github` pruned |
 | `luci-app-alpha-config` | derisamedia/luci-app-alpha-config | `83fe832a325f9d5c3b434922320e7c1d859f614b` | `.github` pruned |
 | `luci-app-arwi-dashboard` | derisamedia/luci-app-arwi-dashboard | `52728b9fcdc9a90996984a8b3d08f979f0b8895d` | `sha256sums.txt` (18MB), screenshots and `Arwi_Dashboard.png` pruned; baked: default `ping_host` changed 8.8.8.8 → 223.5.5.5 |
-| `luci-app-leigod` | Ra1nify/luci-app-leigod | `d56c34e1fa7a3bacab2989638013947e99dde622` | `.github` pruned; exec bits baked on rpcd/init/uci-defaults/lib scripts |
+| `luci-app-leigod` | Ra1nify/luci-app-leigod | `d56c34e1fa7a3bacab2989638013947e99dde622` | `.github` pruned; exec bits baked on rpcd/init/uci-defaults/lib scripts; baked: removed unavailable optional `sing-box`/`clash-rs` build selections (runtime support untouched) |
 | `leigod-oss-core` | Ra1nify/leigod-oss-core | `c8652d5284d64ce18ec0d7e245e65fc6e9b93974` | `.github` pruned |
 | `luci-app-emmc-health` | adminchenyu/eMMC-Health | `f17cbea85ebcb9071b659ac7bafd2c56a9de7b3c` | `dist/` (prebuilt ipks), `tools/`, screenshots pruned; baked: `+luci-js-deps` removed from DEPENDS |
 | `luci-app-diskman` | lisaac/luci-app-diskman (`applications/luci-app-diskman/`) | `c20df1d4f40d86e32fd919f33122b2a48f8a99b4` | baked: `ntfs-3g-utils` conditional DEPENDS line removed |

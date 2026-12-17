@@ -39,8 +39,7 @@ check_install uci-defaults/31_luci-theme-alpha.sh package/base-files/files/etc/u
 check_install uci-defaults/32_nikki_defaults.sh package/base-files/files/etc/uci-defaults/32_nikki_defaults.sh 544
 check_install uci-defaults/33_fstab_defaults.sh package/base-files/files/etc/uci-defaults/33_fstab_defaults.sh 544
 check_install uci-defaults/34_watchcat_defaults.sh package/base-files/files/etc/uci-defaults/34_watchcat_defaults.sh 544
-check_install uci-defaults/35_adguardhome_defaults.sh package/base-files/files/etc/uci-defaults/35_adguardhome_defaults.sh 544
-echo "PASS: ten runtime files retain their installed content and modes"
+echo "PASS: nine runtime files retain their installed content and modes"
 
 
 mkdir "$WORK/core"

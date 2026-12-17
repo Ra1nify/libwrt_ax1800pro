@@ -22,9 +22,7 @@ PKG_LICENSE:=Apache-2.0
 LUCI_TITLE:=LuCI support for Leigod Accelerator (OpenWrt 22.03-25.12 / fw4)
 LUCI_DEPENDS:=+luci-base +rpcd +curl +libpcap +ip-full +conntrack +ucode \
 	+PACKAGE_luci-app-leigod_INCLUDE_OSS_CORE:leigod-oss-core \
-	+PACKAGE_luci-app-leigod_INCLUDE_MIHOMO:mihomo \
-	+PACKAGE_luci-app-leigod_INCLUDE_SINGBOX:sing-box \
-	+PACKAGE_luci-app-leigod_INCLUDE_CLASHRS:clash-rs
+	+PACKAGE_luci-app-leigod_INCLUDE_MIHOMO:mihomo
 LUCI_PKGARCH:=all
 
 define Package/luci-app-leigod/config
@@ -35,21 +33,11 @@ config PACKAGE_luci-app-leigod_INCLUDE_OSS_CORE
 config PACKAGE_luci-app-leigod_INCLUDE_MIHOMO
 	bool "Include mihomo (Optional TUN frontend)"
 	default n
-
-config PACKAGE_luci-app-leigod_INCLUDE_SINGBOX
-	bool "Include sing-box (Optional TUN frontend)"
-	default n
-
-config PACKAGE_luci-app-leigod_INCLUDE_CLASHRS
-	bool "Include clash-rs (Optional Rust TUN frontend)"
-	default n
 endef
 
 PKG_CONFIG_DEPENDS:= \
 	CONFIG_PACKAGE_luci-app-leigod_INCLUDE_OSS_CORE \
-	CONFIG_PACKAGE_luci-app-leigod_INCLUDE_MIHOMO \
-	CONFIG_PACKAGE_luci-app-leigod_INCLUDE_SINGBOX \
-	CONFIG_PACKAGE_luci-app-leigod_INCLUDE_CLASHRS
+	CONFIG_PACKAGE_luci-app-leigod_INCLUDE_MIHOMO
 
 define Package/luci-app-leigod/conffiles
 /etc/config/leigod

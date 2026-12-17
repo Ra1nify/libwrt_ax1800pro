@@ -109,4 +109,4 @@ USB 主控与存储：`kmod-usb2`、`kmod-usb-ehci`、`kmod-usb-ohci`、`kmod-us
 
 ## 5. 运行时默认项（随镜像分发）
 
-以下默认项随镜像分发，在 `wrt_core/files/uci-defaults/`（31 主题、32 Nikki、33 fstab、34 watchcat、35 AdGuardHome、991/992 系统与 Wi-Fi 默认）与 `wrt_core/files/rpcd-acl/ha-full.json`（HA 集成 ubus 权限）中定义。订阅、流量规则、共享用户、HomeAssistant 凭据等运行时配置不进镜像，由使用者在首次启动后自行配置。
+以下默认项随镜像分发，在 `wrt_core/files/uci-defaults/`（31 主题、32 Nikki、33 fstab、34 watchcat、991/992 系统与 Wi-Fi 默认）与 `wrt_core/files/rpcd-acl/ha-full.json`（HA 集成 ubus 权限）中定义。订阅、流量规则、共享用户、HomeAssistant 凭据等运行时配置不进镜像，由使用者在首次启动后自行配置。

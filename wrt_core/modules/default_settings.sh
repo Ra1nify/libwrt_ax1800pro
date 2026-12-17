@@ -12,7 +12,6 @@ fix_default_set() {
     install -Dm544 "$BASE_PATH/files/uci-defaults/32_nikki_defaults.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/32_nikki_defaults.sh"
     install -Dm544 "$BASE_PATH/files/uci-defaults/33_fstab_defaults.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/33_fstab_defaults.sh"
     install -Dm544 "$BASE_PATH/files/uci-defaults/34_watchcat_defaults.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/34_watchcat_defaults.sh"
-    install -Dm544 "$BASE_PATH/files/uci-defaults/35_adguardhome_defaults.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/35_adguardhome_defaults.sh"
     install -Dm644 "$BASE_PATH/files/rpcd-acl/ha-full.json" "$BUILD_DIR/package/base-files/files/usr/share/rpcd/acl.d/ha-full.json"
     install -Dm544 "$BASE_PATH/files/uci-defaults/992_set-wifi-uci.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/992_set-wifi-uci.sh"
     install -Dm544 "$BASE_PATH/files/uci-defaults/99zz-distfeeds-cleanup.sh" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/99zz-distfeeds-cleanup.sh"

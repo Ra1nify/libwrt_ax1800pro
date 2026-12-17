@@ -1,10 +1,36 @@
 #!/usr/bin/env bash
 # 上游源码拉取、清理和复位。
 
+clone_source_tree() {
+    local url=$1 branch=$2 commit=$3 dir=$4
+
+    if [[ -n $commit && $commit != "none" ]]; then
+        # Fetch the pinned commit directly: a depth-1 clone of the branch tip
+        # does not contain ancestors, so a moved branch would break a later
+        # checkout of COMMIT_HASH.
+        mkdir -p "$dir"
+        git_retry -C "$dir" -c init.defaultBranch=main init -q
+        if git -C "$dir" remote get-url origin >/dev/null 2>&1; then
+            git_retry -C "$dir" remote set-url origin "$url"
+        else
+            git_retry -C "$dir" remote add origin "$url"
+        fi
+        git_retry -C "$dir" fetch --depth 1 origin "$commit"
+        git_retry -C "$dir" reset --hard FETCH_HEAD
+    else
+        git_retry clone --depth 1 -b "$branch" "$url" "$dir"
+    fi
+}
+
 clone_repo() {
     if [[ ! -d $BUILD_DIR ]]; then
-        echo "克隆仓库: $REPO_URL 分支: $REPO_BRANCH"
-        if ! git_retry clone --depth 1 -b "$REPO_BRANCH" "$REPO_URL" "$BUILD_DIR"; then
+        local commit=${COMMIT_HASH:-none}
+        if [[ -n $commit && $commit != "none" ]]; then
+            echo "克隆仓库: $REPO_URL @ $commit"
+        else
+            echo "克隆仓库: $REPO_URL 分支: $REPO_BRANCH"
+        fi
+        if ! clone_source_tree "$REPO_URL" "$REPO_BRANCH" "$commit" "$BUILD_DIR"; then
             echo "错误：克隆仓库 $REPO_URL 失败" >&2
             exit 1
         fi
@@ -63,10 +89,16 @@ validate_build_repo() {
 
 reset_feeds_conf() {
     # 所有源码修正都基于远端分支或指定提交的干净状态。
-    git_retry -C "$BUILD_DIR" reset --hard "origin/$REPO_BRANCH"
-    git_retry -C "$BUILD_DIR" clean -f -d
-    git_retry -C "$BUILD_DIR" pull
-    if [[ $COMMIT_HASH != "none" ]]; then
-        git_retry -C "$BUILD_DIR" checkout "$COMMIT_HASH"
+    local commit=${COMMIT_HASH:-none}
+    if [[ -n $commit && $commit != "none" ]]; then
+        if ! git -C "$BUILD_DIR" cat-file -e "${commit}^{commit}" 2>/dev/null; then
+            git_retry -C "$BUILD_DIR" fetch --depth 1 origin "$commit"
+        fi
+        git_retry -C "$BUILD_DIR" reset --hard "$commit"
+        git_retry -C "$BUILD_DIR" clean -f -d
+    else
+        git_retry -C "$BUILD_DIR" reset --hard "origin/$REPO_BRANCH"
+        git_retry -C "$BUILD_DIR" clean -f -d
+        git_retry -C "$BUILD_DIR" pull
     fi
 }

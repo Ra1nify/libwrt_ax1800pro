@@ -116,7 +116,9 @@ jobs:
         run: rm -f ./action_build/private-key.pem
 
       - name: Save Cache
-        if: always()
+        # Only cache complete builds; failed early runs must not shadow the
+        # last good cache with a tiny partial archive.
+        if: success()
         continue-on-error: true
         uses: actions/cache/save@v6.1.0
         with:

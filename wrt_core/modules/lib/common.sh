@@ -13,7 +13,7 @@ get_repo_root() {
 validate_runtime_files() {
     local file
     for file in uci-defaults/991_custom_settings uci-defaults/992_set-wifi-uci.sh uci-defaults/31_luci-theme-alpha.sh uci-defaults/32_nikki_defaults.sh \
-        uci-defaults/33_fstab_defaults.sh uci-defaults/34_watchcat_defaults.sh uci-defaults/35_adguardhome_defaults.sh \
+        uci-defaults/33_fstab_defaults.sh uci-defaults/34_watchcat_defaults.sh \
         rpcd-acl/ha-full.json \
         sbin/cpuusage sbin/nss_diag.sh \
         misc/tempinfo; do

@@ -23,7 +23,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 cp "$SCRIPT_DIR/init_build_environment.sh" "$tmp/init.sh"
-sed -i -E '/^[[:blank:]]*apt full-upgrade -y /d' "$tmp/init.sh"
+sed -i -E '/^[[:blank:]]*apt full-upgrade -y /d; s/^([[:blank:]]*)apt /\1apt-get /' "$tmp/init.sh"
 
 TMPDIR="$tmp" bash -e "$tmp/init.sh"
 apt-get install -y dos2unix libfuse-dev

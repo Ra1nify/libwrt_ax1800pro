@@ -4,6 +4,7 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BASE_PATH=$(cd "$SCRIPT_DIR/.." && pwd)
 source "$BASE_PATH/modules/lib/common.sh"
 source "$BASE_PATH/modules/lib/network.sh"
+source "$BASE_PATH/modules/repo.sh"
 REPO_ROOT=$(get_repo_root)
 
 Dev=$1
@@ -29,7 +30,7 @@ if [[ -n "$COMMIT_HASH" && "$COMMIT_HASH" != "none" ]]; then
     REPO_FLAG="$REPO_FLAG/$COMMIT_HASH"
 fi
 echo "$REPO_FLAG" >"$REPO_ROOT/repo_flag"
-git_retry clone --depth 1 -b "$REPO_BRANCH" "$REPO_URL" "$BUILD_DIR"
+clone_repo
 
 # GitHub Action 移除国内下载源
 PROJECT_MIRRORS_FILE="$BUILD_DIR/scripts/projectsmirrors.json"
