@@ -90,7 +90,7 @@ install_feeds() {
     local candidates_file="$BUILD_DIR/tmp/.feed-candidates"
     local names_file="$BUILD_DIR/tmp/.feed-index-names"
     local -a selected_packages=()
-    local -a all_packages_feeds=(nss_packages sqm_scripts_nss openwrt_bandix luci_app_bandix adguardhome_luci)
+    local -a all_packages_feeds=(nss_packages sqm_scripts_nss openwrt_bandix luci_app_bandix)
 
     network_retry ./scripts/feeds update -i
 

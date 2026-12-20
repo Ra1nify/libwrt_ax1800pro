@@ -61,12 +61,12 @@
 
 | 包 | 来源 | 用途 | 关键依赖 |
 |---|---|---|---|
-| `leigod-oss-core` | Ra1nify/leigod-oss-core | 雷神开源核心（内置 TPROXY 直通 + 5438 协议桥 + SNI 分流） | `golang/host`（构建期） |
-| `luci-app-leigod` + `luci-i18n-leigod-zh-cn` | Ra1nify/luci-app-leigod | 雷神 LuCI2 管理面板（模拟模式 / 伴侣模式、OSS 与 TUN 前端联动） | `luci-base`、`rpcd`、`curl`、`libpcap`、`ip-full`、`conntrack`、`ucode`、`leigod-oss-core` |
+| `leigod-oss-core` | Ra1nify/leigod-oss-core (pinned cloud repo, tag v2.5.5) | 雷神开源核心（内置 TPROXY 直通 + 5438 协议桥 + SNI 分流） | `golang/host`（构建期） |
+| `luci-app-leigod` + `luci-i18n-leigod-zh-cn` | Ra1nify/luci-app-leigod (pinned cloud repo, tag v2.5.5) | 雷神 LuCI2 管理面板（模拟模式 / 伴侣模式、OSS 与 TUN 前端联动） | `luci-base`、`rpcd`、`curl`、`libpcap`、`ip-full`、`conntrack`、`ucode`、`leigod-oss-core` |
 | `nikki` | nikkinikki-org/OpenWrt-nikki | 透明代理守护（nftables 重定向 + TUN DNS 劫持） | `ca-bundle`、`curl`、`yq`、`firewall4`、`ip-full`、`kmod-inet-diag`、`kmod-nft-socket`、`kmod-nft-tproxy`、`kmod-tun`、`kmod-dummy`、mihomo |
 | `luci-app-nikki` | 同上 | Nikki LuCI 配置与状态 | `nikki` |
 | `mihomo-meta` | 同上 | Mihomo 核心二进制（提供 `mihomo` 虚拟依赖） | 无（静态二进制） |
-| `luci-app-adguardhome` + `luci-i18n-adguardhome-zh-cn` | Ra1nify/luci-app-adguardhome (pinned feed `adguardhome_luci`) | AdGuard Home LuCI 面板（仅 LuCI，不预装核心；核心由页面运行时下载） | `curl` |
+| `luci-app-adguardhome` + `luci-i18n-adguardhome-zh-cn` | Ra1nify/luci-app-adguardhome (pinned cloud repo, tag v1.22) | AdGuard Home LuCI 面板（仅 LuCI，不预装核心；核心由页面运行时下载） | `curl` |
 | `luci-theme-alpha` | derisamedia/luci-theme-alpha | Alpha 主题（默认主题） | - |
 | `luci-app-alpha-config` | derisamedia/luci-app-alpha-config | Alpha 主题设置面板 | `luci-theme-alpha` |
 | `luci-app-emmc-health` | adminchenyu/eMMC-Health | eMMC 健康监控 | - |

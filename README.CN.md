@@ -60,7 +60,7 @@ JDCloud RE-SS-01（AX1800 Pro）的 LiBwrt 单设备固件构建仓库：拉取�
 
 ## 第三方来源
 
-软件包通过 feeds 机制与 vendored 快照引入：上游 feeds 与 bandix（timsaya 两个仓库）在 `wrt_core/ci/feeds.conf.default.pinned` 中按 commit 钉住；其余第三方包（Nikki、Alpha 主题、雷神、eMMC 健康、diskman、quickfile、golang 等）为仓库内快照；AdGuard Home 仅预装 LuCI 插件（通过 `adguardhome_luci` feed 引用 Ra1nify/luci-app-adguardhome 的 `main` 分支并按 commit 钉住，见同一 pinned 文件），不预装核心本体（由 LuCI 页面运行时下载）。配置片段只负责 Kconfig 选择。
+软件包通过 feeds 机制与 vendored 快照引入：上游 feeds 与 bandix（timsaya 两个仓库）在 `wrt_core/ci/feeds.conf.default.pinned` 中按 commit 钉住；其余第三方包（Nikki、Alpha 主题、eMMC 健康、diskman、quickfile、golang 等）为仓库内快照。AdGuard Home 仅预装 LuCI 插件，雷神预装 LuCI 与 OSS 核心，三者均通过 pinned 云端仓库引用，构建时克隆（`wrt_core/ci/cloud_packages.pinned`：`luci-app-adguardhome` ^v1.22、`luci-app-leigod`/`leigod-oss-core` ^v2.5.5）；AdGuard Home 核心本体由 LuCI 页面运行时下载。配置片段只负责 Kconfig 选择。
 
 ## 目录结构
 

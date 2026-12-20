@@ -60,7 +60,7 @@ Scripts under `wrt_core/files/uci-defaults/` write runtime defaults on first boo
 
 ## Third-party sources
 
-Packages enter through feeds and vendored snapshots: upstream feeds and bandix (the two timsaya repos) are pinned by commit in `wrt_core/ci/feeds.conf.default.pinned`; the remaining third-party packages (Nikki, Alpha theme, Leigod, eMMC health, diskman, quickfile, golang, ...) are in-tree snapshots; AdGuard Home ships only its LuCI plugin (referenced via the `adguardhome_luci` feed from Ra1nify/luci-app-adguardhome `main`, pinned by commit in the same file), without the core binary (downloaded at runtime from the LuCI page). Config fragments only handle Kconfig selection.
+Packages enter through feeds and vendored snapshots: upstream feeds and bandix (the two timsaya repos) are pinned by commit in `wrt_core/ci/feeds.conf.default.pinned`; the remaining third-party packages (Nikki, Alpha theme, eMMC health, diskman, quickfile, golang, ...) are in-tree snapshots. AdGuard Home ships only its LuCI plugin, and Leigod ships its LuCI app plus OSS core: all three come from cloud repos cloned at build time and pinned by release tag in `wrt_core/ci/cloud_packages.pinned` (`luci-app-adguardhome` ^v1.22, `luci-app-leigod`/`leigod-oss-core` ^v2.5.5); the AdGuard Home core binary is downloaded at runtime from the LuCI page. Config fragments only handle Kconfig selection.
 
 ## Directory layout
 

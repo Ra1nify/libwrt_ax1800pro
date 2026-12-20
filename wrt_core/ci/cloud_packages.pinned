@@ -1,0 +1,8 @@
+# Cloud package pins for reproducible builds. Refresh deliberately by
+# updating the refs below. These repos put the package Makefile at the repo
+# root, which the feeds index scan cannot handle, so they are cloned into
+# package/ by install_local_packages instead of going through feeds.
+# Format: <package-dir> <url>^<tag-or-commit>
+luci-app-adguardhome https://github.com/Ra1nify/luci-app-adguardhome.git^v1.22
+luci-app-leigod https://github.com/Ra1nify/luci-app-leigod.git^v2.5.5
+leigod-oss-core https://github.com/Ra1nify/leigod-oss-core.git^v2.5.5

@@ -1,5 +1,6 @@
 # Pinned feed revisions for reproducible builds. Refresh deliberately by
-# updating the hashes below (see wrt_core/local_packages/README.md).
+# updating the refs below (see wrt_core/local_packages/README.md). A ref is a
+# commit hash or a release tag.
 # Syntax: src-git <name> <url>^<commit> (scripts/feeds splits ;branch and ^commit
 # separately and prefers the branch when both are given, so do NOT combine them).
 src-git nss_packages https://github.com/laipeng668/nss-packages.git^f9cb6823d1f182990a3bf508af0999ce3f241305
@@ -8,4 +9,4 @@ src-git packages https://github.com/immortalwrt/packages.git^8d87bed9f6714dfdafe
 src-git luci https://github.com/immortalwrt/luci.git^f3a8385c9ed93ded6a6ed61ee481a08d6864dc99
 src-git openwrt_bandix https://github.com/timsaya/openwrt-bandix.git^36b666a231a2bf0cf254c4c1c2da952a49912ad8
 src-git luci_app_bandix https://github.com/timsaya/luci-app-bandix.git^108369b8da05f01296a3ed0210a2ab60809712e5
-src-git adguardhome_luci https://github.com/Ra1nify/luci-app-adguardhome.git^d93212ba5ea952e81019645193c72626c24a4d02
+

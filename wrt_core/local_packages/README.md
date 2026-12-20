@@ -11,9 +11,11 @@ into `package/` (after feeds install, before `make defconfig`). Upstream feed
 copies of packages that also exist here are deleted by
 `remove_unwanted_packages` before the feed index is rebuilt.
 
-Exception: `luci-app-adguardhome` is not vendored here. It comes from the
-`adguardhome_luci` feed (Ra1nify/luci-app-adguardhome, pinned by commit in
-`../ci/feeds.conf.default.pinned`), so refresh it by bumping that hash.
+Exceptions: `luci-app-adguardhome`, `luci-app-leigod` and `leigod-oss-core` are not
+vendored here and not feeds either (their repos put the package Makefile at the
+root, which the feeds index scan cannot handle). `install_local_packages` clones
+them from the Ra1nify repos pinned by release tag in
+`../ci/cloud_packages.pinned`; refresh by bumping the tag there.
 
 ## Snapshots in this directory
 
@@ -24,8 +26,6 @@ Exception: `luci-app-adguardhome` is not vendored here. It comes from the
 | `mihomo-meta` | nikkinikki-org/OpenWrt-nikki (`mihomo-meta/`) | `2f47af550bc2562f103b4966f494e456b0e0b931` | core binary downloaded by its Makefile |
 | `luci-theme-alpha` | derisamedia/luci-theme-alpha | `16e0c038c09421236319a4cc369a1f3fc98e1ef4` | root screenshots (`ss*.png`, `mobileview*.png`) and `.github` pruned |
 | `luci-app-alpha-config` | derisamedia/luci-app-alpha-config | `83fe832a325f9d5c3b434922320e7c1d859f614b` | `.github` pruned |
-| `luci-app-leigod` | Ra1nify/luci-app-leigod | `d56c34e1fa7a3bacab2989638013947e99dde622` | `.github` pruned; exec bits baked on rpcd/init/uci-defaults/lib scripts; baked: removed unavailable optional `sing-box`/`clash-rs` build selections (runtime support untouched) |
-| `leigod-oss-core` | Ra1nify/leigod-oss-core | `c8652d5284d64ce18ec0d7e245e65fc6e9b93974` | `.github` pruned |
 | `luci-app-emmc-health` | adminchenyu/eMMC-Health | `f17cbea85ebcb9071b659ac7bafd2c56a9de7b3c` | `dist/` (prebuilt ipks), `tools/`, screenshots pruned; baked: `+luci-js-deps` removed from DEPENDS |
 | `luci-app-diskman` | lisaac/luci-app-diskman (`applications/luci-app-diskman/`) | `c20df1d4f40d86e32fd919f33122b2a48f8a99b4` | baked: `ntfs-3g-utils` conditional DEPENDS line removed |
 
