@@ -21,7 +21,6 @@ copies of packages that also exist here are deleted by
 | `mihomo-meta` | nikkinikki-org/OpenWrt-nikki (`mihomo-meta/`) | `2f47af550bc2562f103b4966f494e456b0e0b931` | core binary downloaded by its Makefile |
 | `luci-theme-alpha` | derisamedia/luci-theme-alpha | `16e0c038c09421236319a4cc369a1f3fc98e1ef4` | root screenshots (`ss*.png`, `mobileview*.png`) and `.github` pruned |
 | `luci-app-alpha-config` | derisamedia/luci-app-alpha-config | `83fe832a325f9d5c3b434922320e7c1d859f614b` | `.github` pruned |
-| `luci-app-arwi-dashboard` | derisamedia/luci-app-arwi-dashboard | `52728b9fcdc9a90996984a8b3d08f979f0b8895d` | `sha256sums.txt` (18MB), screenshots and `Arwi_Dashboard.png` pruned; baked: default `ping_host` changed 8.8.8.8 → 223.5.5.5 |
 | `luci-app-leigod` | Ra1nify/luci-app-leigod | `d56c34e1fa7a3bacab2989638013947e99dde622` | `.github` pruned; exec bits baked on rpcd/init/uci-defaults/lib scripts; baked: removed unavailable optional `sing-box`/`clash-rs` build selections (runtime support untouched) |
 | `leigod-oss-core` | Ra1nify/leigod-oss-core | `c8652d5284d64ce18ec0d7e245e65fc6e9b93974` | `.github` pruned |
 | `luci-app-emmc-health` | adminchenyu/eMMC-Health | `f17cbea85ebcb9071b659ac7bafd2c56a9de7b3c` | `dist/` (prebuilt ipks), `tools/`, screenshots pruned; baked: `+luci-js-deps` removed from DEPENDS |
