@@ -8,3 +8,4 @@ src-git packages https://github.com/immortalwrt/packages.git^8d87bed9f6714dfdafe
 src-git luci https://github.com/immortalwrt/luci.git^f3a8385c9ed93ded6a6ed61ee481a08d6864dc99
 src-git openwrt_bandix https://github.com/timsaya/openwrt-bandix.git^36b666a231a2bf0cf254c4c1c2da952a49912ad8
 src-git luci_app_bandix https://github.com/timsaya/luci-app-bandix.git^108369b8da05f01296a3ed0210a2ab60809712e5
+src-git adguardhome_luci https://github.com/Ra1nify/luci-app-adguardhome.git^d93212ba5ea952e81019645193c72626c24a4d02

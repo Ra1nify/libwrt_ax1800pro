@@ -1,64 +1,89 @@
 # libwrt_ax1800pro
 
-JDCloud RE-SS-01（AX1800 Pro）的 LiBwrt 单设备固件构建仓库：拉取上游源码 → 应用配置片段与本地补丁 → 编译 → 输出固件到 `firmware/`。上游为 LiBwrt `openwrt-6.x` 的 `25.12-nss` 分支（在 `.ini` 中以 `COMMIT_HASH` 钉住具体提交，feeds 同样以 commit 钉住，见 `wrt_core/ci/feeds.conf.default.pinned`）。本仓库为个人使用的冻结快照，不再跟随上游更新；如需跟随更新的版本，请直接使用上游 LiBwrt 构建。
+[中文 README](README.CN.md)
 
-## 构建方式
+Single-device LiBwrt firmware build repo for the JDCloud RE-SS-01 (AX1800 Pro): clone upstream → apply config fragments and local patches → build → firmware output in `firmware/`. Upstream is LiBwrt `openwrt-6.x` branch `25.12-nss`; `COMMIT_HASH` and feeds are pinned by commit (see the device `.ini` and `wrt_core/ci/feeds.conf.default.pinned`).
 
-主要通过 GitHub Actions 手动触发 **Build WRT** workflow：
+## Build
 
-| 输入 | 说明 |
+Main path: manually trigger the **Build WRT** workflow on GitHub Actions:
+
+| Input | Description |
 |---|---|
-| `model` | 设备配置名（仅 `jdcloud_ipq60xx_libwrt`） |
-| `add_fragments` / `remove_fragments` | 临时追加/移除配置片段，逗号分隔 |
-| `runner_cores` | runner 核数，默认 `4`（标准免费）；`2`/`8`/`16` 对应大规格标签 `build-<n>c`，需预先在组织设置中创建同名 runner（仅 Team/企业版组织可用，个人账号不可用，选了会一直排队） |
-| `publish_release` | 构建成功后打包全部 kmod 并发布 GitHub Release；不勾时改为上传构建 artifact |
+| `model` | Device config name (only `jdcloud_ipq60xx_libwrt`) |
+| `add_fragments` / `remove_fragments` | Temporarily add/remove config fragments, comma-separated |
+| `runner_cores` | Runner cores, default `4` (standard free tier); `2`/`8`/`16` map to `build-<n>c` labels and require pre-created large runners (Team/enterprise organizations only) |
+| `publish_release` | On success, package all kmods and publish a GitHub Release; otherwise upload build artifacts |
 
-本地构建适合配置检查和调试：
+Local build:
 
 ```bash
-./build.sh jdcloud_ipq60xx_libwrt            # 完整构建
-./build.sh jdcloud_ipq60xx_libwrt debug      # 编译到 make defconfig 后停止
-./build.sh jdcloud_ipq60xx_libwrt config_preview  # 只预览片段装配，不拉源码
+./build.sh jdcloud_ipq60xx_libwrt            # full build
+./build.sh jdcloud_ipq60xx_libwrt debug      # stop after make defconfig
+./build.sh jdcloud_ipq60xx_libwrt config_preview  # preview fragment assembly only, no clone
 ```
 
-本地需要 Ubuntu 24.04 及完整编译依赖（安装清单见 `wrt_core/ci/setup_ci_environment.sh` 调用的 ImmortalWrt 环境脚本）。`ADD_CONFIG_FRAGMENTS` / `REMOVE_CONFIG_FRAGMENTS` 环境变量与 Actions 输入语义一致。
+Local builds require Ubuntu 24.04 and the full build dependencies (list: the ImmortalWrt environment script called by `wrt_core/ci/setup_ci_environment.sh`). The `ADD_CONFIG_FRAGMENTS` / `REMOVE_CONFIG_FRAGMENTS` environment variables match the Actions inputs.
 
-## 配置结构
+## Feature overview
 
-每台设备由两份文件共同定义，当前仓库只保留一台：
-
-| 文件 | 作用 |
+| Core feature | Description |
 |---|---|
-| `wrt_core/compilecfg/jdcloud_ipq60xx_libwrt.ini` | 上游仓库与分支、构建目录、默认配置片段 |
-| `wrt_core/deconfig/jdcloud_ipq60xx_libwrt.config` | 目标平台、设备与软件包选择 |
+| NSS hardware acceleration | Qualcomm NSS data-plane offload and memory tuning (`nss` fragment) |
+| Alpha theme | Alpha OS theme and theme configuration page (background, transparency, ...) |
+| Nikki transparent proxy | Mihomo core with LuCI management; explicit-proxy ports only by default, interception rules off by default |
+| Leigod accelerator | Leigod LuCI + OSS core, TUN / nftables TPROXY data plane, coexists with the proxy |
+| AdGuard Home | LuCI plugin referenced via a remote feed; the core binary is downloaded and managed from the plugin page at runtime |
+| eMMC & storage | eMMC health monitoring, disk management, quickfile and USB external storage support |
 
-构建时按顺序装配配置：`wrt_core/deconfig/common/compile_base.config`（始终生效，不可移除）→ 设备 `.config` → 有效配置片段。默认片段为 `nss,usb,emmc,basics,leigod,proxy`：
+See `MANIFEST.md` for the full base/specialized package list and key dependencies.
 
-- `nss`：NSS 驱动与内存配置
-- `usb`：USB 驱动与外置文件系统支持
-- `emmc`：eMMC 健康监控、quickfile 与磁盘管理包
-- `basics`：基础 CLI 与诊断工具、ksmbd 文件共享、流量统计
-- `leigod`：雷神加速器（`luci-app-leigod`、`leigod-oss-core`）及网络数据面依赖
-- `proxy`：Nikki/Mihomo 透明代理（默认仅显式代理端口，拦截规则默认关闭）
+## Configuration layout
 
-`wrt_core/files/uci-defaults/` 下的脚本在首次启动时写入运行默认项（Alpha 主题、Nikki 参数、eMMC 自动挂载、watchcat 断网自愈、dropbear 与 conntrack 调整、Wi-Fi 默认配置）。
+Each device is defined by two files; this repo keeps one:
 
-## 第三方来源
+| File | Purpose |
+|---|---|
+| `wrt_core/compilecfg/jdcloud_ipq60xx_libwrt.ini` | Upstream repo and branch, build directory, default config fragments |
+| `wrt_core/deconfig/jdcloud_ipq60xx_libwrt.config` | Target platform, device and package selection |
 
-软件包通过 feeds 机制与 vendored 快照引入：上游 feeds 与 bandix（timsaya 两个仓库）在 `wrt_core/ci/feeds.conf.default.pinned` 中按 commit 钉住；其余第三方包（Nikki、Alpha 主题、雷神、eMMC 健康、diskman、quickfile、golang 等）为仓库内快照；AdGuard Home 仅预装 LuCI 插件（stevenjoezhang/luci-app-adguardhome，vendored），不预装核心本体（由 LuCI 页面运行时下载），来源、版本与烤入的修正见 `wrt_core/local_packages/README.md`。配置片段只负责 Kconfig 选择。
+At build time the configuration is assembled in order: `wrt_core/deconfig/common/compile_base.config` (always applied, cannot be removed) → device `.config` → effective fragments. Default fragments are `nss,usb,emmc,basics,leigod,proxy`:
 
-## 目录结构
+- `nss`: NSS driver and memory configuration
+- `usb`: USB drivers and external filesystem support
+- `emmc`: eMMC health monitoring, quickfile and disk management packages
+- `basics`: basic CLI and diagnostic tools, ksmbd file sharing, traffic statistics
+- `leigod`: Leigod accelerator (`luci-app-leigod`, `leigod-oss-core`) and its network-data-plane dependencies
+- `proxy`: Nikki/Mihomo transparent proxy (explicit-proxy ports only by default, interception rules off by default)
 
-- `build.sh`：构建入口（设备与模式参数、片段装配、编译、固件收集）
-- `MANIFEST.md`：包清单——基础包、特化包、关键依赖与内核模块分组说明
-- `wrt_core/update.sh` 与 `wrt_core/modules/`：vendored 包安装、feed 处理、平台与服务修正（阶段顺序固定，见 `update.sh`）
-- `wrt_core/ci/`：GitHub Actions 环境初始化（vendored 环境脚本）、上游预克隆、钉住的 feeds 清单
-- `wrt_core/compilecfg/`、`wrt_core/deconfig/`：设备元信息与配置片段
-- `wrt_core/local_packages/` 与 `wrt_core/vendor/`：vendored 第三方包快照与替换文件（golang、quickfile、ath11k Makefile）
-- `wrt_core/files/`：进入镜像的运行时文件（uci-defaults、sbin 工具、rpcd ACL、misc 模板）
-- `wrt_core/patches/`：上游补丁（当前仅 miniupnpd 的 UPnP 租约时长调整）
-- `tests/`：离线测试脚本，手动运行，如 `bash tests/build_config.sh`
+Scripts under `wrt_core/files/uci-defaults/` write runtime defaults on first boot (Alpha theme, Nikki parameters, eMMC automount, watchcat offline self-healing, dropbear and conntrack tuning, Wi-Fi defaults).
 
-## Runner 核数说明
+## Third-party sources
 
-标准 GitHub-hosted runner 固定 4 核，公开仓库免费。大规格 runner 提供 2/4/8/16/32/64/96 核规格，仅对使用 GitHub Team 或企业版的组织开放，个人账号无法创建；对公开仓库也按分钟计费（如 Linux 8 核为 $0.022/分钟）。`runner_cores` 中的 `2`/`8`/`16` 对应标签 `build-2c`/`build-8c`/`build-16c`，需要预先在组织设置中创建同名大规格 runner 并授予本仓库访问权限。
+Packages enter through feeds and vendored snapshots: upstream feeds and bandix (the two timsaya repos) are pinned by commit in `wrt_core/ci/feeds.conf.default.pinned`; the remaining third-party packages (Nikki, Alpha theme, Leigod, eMMC health, diskman, quickfile, golang, ...) are in-tree snapshots; AdGuard Home ships only its LuCI plugin (referenced via the `adguardhome_luci` feed from Ra1nify/luci-app-adguardhome `main`, pinned by commit in the same file), without the core binary (downloaded at runtime from the LuCI page). Config fragments only handle Kconfig selection.
+
+## Directory layout
+
+- `build.sh`: build entry point (device and mode arguments, fragment assembly, build, firmware collection)
+- `MANIFEST.md`: package manifest — base packages, specialized packages, key dependencies and kernel module groups
+- `wrt_core/update.sh` and `wrt_core/modules/`: vendored package installation, feed handling, platform and service fixes (fixed stage order, see `update.sh`)
+- `wrt_core/ci/`: GitHub Actions environment setup (vendored environment script), upstream pre-clone, pinned feeds list
+- `wrt_core/compilecfg/`, `wrt_core/deconfig/`: device metadata and config fragments
+- `wrt_core/local_packages/` and `wrt_core/vendor/`: vendored third-party snapshots and replacement files (golang, quickfile, ath11k Makefile)
+- `wrt_core/files/`: runtime files entering the image (uci-defaults, sbin tools, rpcd ACLs, misc templates)
+- `wrt_core/patches/`: upstream patches (currently only the miniupnpd UPnP lease-time adjustment)
+- `tests/`: offline test scripts, run manually, e.g. `bash tests/build_config.sh`
+
+## Runner cores
+
+Standard GitHub-hosted runners have 4 cores. `runner_cores` values `2`/`8`/`16` map to labels `build-2c`/`build-8c`/`build-16c`, which must exist as large runners granted access to this repository.
+
+## Screenshots
+
+![Status overview](screenshots/overview.png)
+
+| Status | System | Services | Network |
+|---|---|---|---|
+| ![Status menu](screenshots/sidebar-status.png) | ![System menu](screenshots/sidebar-system.png) | ![Services menu](screenshots/sidebar-services.png) | ![Network menu](screenshots/sidebar-network.png) |
+
+![Alpha theme configuration](screenshots/alpha-config.png)
