@@ -1,0 +1,52 @@
+{
+	"admin/services/AdGuardHome": {
+		"title": "AdGuard Home",
+		"action": { "type": "firstchild" },
+		"depends": {
+			"acl": [ "luci-app-adguardhome" ],
+			"uci": { "AdGuardHome": true }
+		}
+	},
+	"admin/services/AdGuardHome/service": {
+		"title": "Service",
+		"order": 10,
+		"action": { "type": "view", "path": "adguardhome/service" }
+	},
+	"admin/services/AdGuardHome/core": {
+		"title": "Core",
+		"order": 20,
+		"action": { "type": "view", "path": "adguardhome/core" }
+	},
+	"admin/services/AdGuardHome/paths": {
+		"title": "Paths",
+		"order": 30,
+		"action": { "type": "view", "path": "adguardhome/paths" }
+	},
+	"admin/services/AdGuardHome/backup": {
+		"title": "Backup",
+		"order": 40,
+		"action": { "type": "view", "path": "adguardhome/backup" }
+	},
+	"admin/services/AdGuardHome/manual": {
+		"title": "Raw Config",
+		"order": 50,
+		"action": { "type": "view", "path": "adguardhome/manual" }
+	},
+	"admin/services/AdGuardHome/log": {
+		"title": "Log",
+		"order": 60,
+		"action": { "type": "view", "path": "adguardhome/log" }
+	},
+	"admin/services/AdGuardHome/info": {
+		"action": { "type": "view", "path": "adguardhome/service" }
+	},
+	"admin/services/AdGuardHome/status": {
+		"action": { "type": "view", "path": "adguardhome/service" }
+	},
+	"admin/services/AdGuardHome/base": {
+		"action": { "type": "view", "path": "adguardhome/service" }
+	},
+	"admin/services/AdGuardHome/config": {
+		"action": { "type": "view", "path": "adguardhome/service" }
+	}
+}

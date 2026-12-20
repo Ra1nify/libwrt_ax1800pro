@@ -6,11 +6,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-adguardhome
-PKG_VERSION:=1.21
+PKG_VERSION:=1.22
+PKG_RELEASE:=1
 PKG_MAINTAINER:=<https://github.com/stevenjoezhang/luci-app-adguardhome>
 
 LUCI_TITLE:=LuCI app for AdGuard Home
-LUCI_DEPENDS:=+luci-compat +!wget&&!curl:curl
+LUCI_DEPENDS:=+lua +ca-bundle +!wget&&!curl:curl
 LUCI_PKGARCH:=all
 LUCI_DESCRIPTION:=A powerful LuCI interface for managing AdGuard Home - a DNS-based ad and tracker blocker that protects all devices on your network
 
@@ -33,12 +34,19 @@ endef
 define Package/$(PKG_NAME)/postinst
 #!/bin/sh
 	/etc/init.d/AdGuardHome enable >/dev/null 2>&1
-	enable=$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
-	if [ "$enable" == "1" ]; then
+	work_mode=$(uci -q get AdGuardHome.AdGuardHome.work_mode 2>/dev/null)
+	if [ -z "$work_mode" ]; then
+		if [ "$(uci -q get AdGuardHome.AdGuardHome.enabled 2>/dev/null)" == "1" ]; then
+			work_mode="on"
+		else
+			work_mode="off"
+		fi
+	fi
+	if [ "$work_mode" != "off" ]; then
 		/etc/init.d/AdGuardHome reload >/dev/null 2>&1
 	fi
 	rm -f /tmp/luci-indexcache
-	rm -f /tmp/luci-modulecache/*
+	rm -rf /tmp/luci-modulecache/*
 exit 0
 endef
 

@@ -1,5 +1,7 @@
-#!/bin/bash
+#!/bin/sh
 PATH="/usr/sbin:/usr/bin:/sbin:/bin"
+. /usr/share/AdGuardHome/update_env.sh
+. /usr/share/AdGuardHome/libagh.sh
 binpath=$(uci get AdGuardHome.AdGuardHome.binpath)
 if [ -z "$binpath" ]; then
 uci set AdGuardHome.AdGuardHome.binpath="/tmp/AdGuardHome/AdGuardHome"
@@ -8,15 +10,44 @@ fi
 mkdir -p ${binpath%/*}
 upxflag=$(uci get AdGuardHome.AdGuardHome.upxflag 2>/dev/null)
 
-check_wgetcurl(){
+# Optional proxy for update checks and downloads.  Empty or invalid values
+# are ignored so a typo cannot break the update.
+update_proxy=$(normalize_update_proxy "$(uci get AdGuardHome.AdGuardHome.update_proxy 2>/dev/null)")
+if [ -n "$update_proxy" ]; then
+	export http_proxy="$update_proxy"
+	export https_proxy="$update_proxy"
+	export all_proxy="$update_proxy"
+fi
+
+# Optional GitHub mirror prefix, e.g. ghproxy.com.  Mirrors are used as
+# https://<mirror>/https://github.com/... which is the common proxy layout.
+update_mirror=$(normalize_update_mirror "$(uci get AdGuardHome.AdGuardHome.update_mirror 2>/dev/null)")
+if [ -n "$update_mirror" ]; then
+	GITHUB_BASES="$(github_base_url "$update_mirror") https://github.com"
+	GITHUB_API_BASES="$(github_api_base_url "$update_mirror") https://api.github.com"
+else
+	GITHUB_BASES="$(github_base_url "")"
+	GITHUB_API_BASES="$(github_api_base_url "")"
+fi
+
+ensure_downloader(){
 	echo "Checking for wget or curl..."
-	# Set User-Agent as curl 8.0.0, otherwise GitHub may return JSON with no line-breaks
-	which wget && downloader="wget -U 'curl/8.0.0' --no-check-certificate -T 20 -O" && return
-	which curl && downloader="curl -L -k --retry 2 --connect-timeout 20 -o" && return
-	[ -z "$1" ] && opkg update || (echo "Failed to run opkg update" && EXIT 1)
-	[ -z "$1" ] && (opkg remove wget wget-nossl --force-depends ; opkg install wget ; check_wgetcurl 1 ;return)
-	[ "$1" == "1" ] && (opkg install curl ; check_wgetcurl 2 ; return)
-	echo "Error: curl and wget not found" && EXIT 1
+	command -v curl >/dev/null 2>&1 && return 0
+	command -v wget >/dev/null 2>&1 && return 0
+	agh_pkg_update || { echo "Failed to update package index"; EXIT 1; }
+	if [ "$(agh_pkg_manager)" = "apk" ]; then
+		agh_pkg_install wget-ssl || agh_pkg_install wget || true
+	else
+		opkg remove wget wget-nossl --force-depends >/dev/null 2>&1
+		agh_pkg_install wget || true
+	fi
+	command -v curl >/dev/null 2>&1 && return 0
+	command -v wget >/dev/null 2>&1 && return 0
+	agh_pkg_install curl || true
+	command -v curl >/dev/null 2>&1 && return 0
+	command -v wget >/dev/null 2>&1 && return 0
+	echo "Error: curl and wget not found"
+	EXIT 1
 }
 
 # Resolve the tag of the newest stable release from a GitHub repository
@@ -26,19 +57,52 @@ check_wgetcurl(){
 # "Failed to check latest version".  Following the releases/latest redirect is
 # unlimited and, unlike releases.atom, it skips pre-releases.
 latest_release_tag(){
-	local repo="$1" tag=""
-	if which curl >/dev/null 2>&1; then
-		tag="$(curl -k -sIL -m 20 --retry 2 -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest" 2>/dev/null | sed -n 's#.*/tag/##p')"
+	local repo="$1" tag="" base
+	# Try the mirror first and fall back to GitHub (and its API) so a broken
+	# mirror cannot block updates.
+	for base in $GITHUB_BASES; do
+		if which curl >/dev/null 2>&1; then
+			tag="$(curl -k -sIL -m 20 --retry 2 -o /dev/null -w '%{url_effective}' "$base/$repo/releases/latest" 2>/dev/null | sed -n 's#.*/tag/##p')"
+		fi
+		if [ -z "$tag" ] && which wget >/dev/null 2>&1; then
+			tag="$(wget -nv --no-check-certificate -T 20 --spider --server-response "$base/$repo/releases/latest" 2>&1 | awk 'tolower($1)=="location:"{print $NF}' | sed -n 's#.*/tag/##p' | tail -n 1)"
+		fi
+		[ -n "$tag" ] && break
+	done
+	if [ -z "$tag" ]; then
+		for base in $GITHUB_API_BASES; do
+			tag="$(agh_fetch "$base/repos/$repo/releases/latest" 2>/dev/null | grep -E 'tag_name' | head -n 1 | cut -d '"' -f4)"
+			[ -n "$tag" ] && break
+		done
 	fi
-	if [ -z "$tag" ] && which wget >/dev/null 2>&1; then
-		tag="$(wget -nv --no-check-certificate -T 20 --spider --server-response "https://github.com/$repo/releases/latest" 2>&1 | awk 'tolower($1)=="location:"{print $NF}' | sed -n 's#.*/tag/##p' | tail -n 1)"
-	fi
-	[ -z "$tag" ] && tag="$($downloader - "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null | grep -E 'tag_name' | head -n 1 | cut -d '"' -f4)"
 	echo "$tag" | tr -d '[:space:]'
 }
 
+# Fetch the SHA256 published in the GitHub release metadata for one asset.
+fetch_asset_digest(){
+	local name="$1" base json digest
+	for base in $GITHUB_API_BASES; do
+		json=$(agh_fetch "$base/repos/AdguardTeam/AdGuardHome/releases/tags/$latest_ver" 2>/dev/null)
+		[ -n "$json" ] || continue
+		digest=""
+		if command -v jsonfilter >/dev/null 2>&1; then
+			digest=$(printf '%s' "$json" | jsonfilter -e "@.assets[?(@.name=='$name')].digest" 2>/dev/null | sed 's/^sha256://' | head -n 1)
+		fi
+		if [ -z "$digest" ]; then
+		digest=$(printf '%s\n' "$json" | awk -v name="$name" '
+			BEGIN { want = "\"name\": \"" name "\"" }
+			index($0, want) { found = 1; next }
+			found && /^    }/ { exit }
+			found && match($0, /sha256:[0-9a-f]+/) { print substr($0, RSTART + 7, RLENGTH - 7); exit }
+		')
+		fi
+		[ -n "$digest" ] && { echo "$digest"; return 0; }
+	done
+	return 1
+}
+
 check_latest_version(){
-	check_wgetcurl
+	ensure_downloader
 	echo "Check for update..."
 	latest_ver="$(latest_release_tag AdguardTeam/AdGuardHome)"
 
@@ -70,11 +134,16 @@ check_latest_version(){
 	fi
 }
 
+# Sets um (uname -m) and OPENWRT_ARCH (its base flavour from os-release).
+detect_arch(){
+	um="$(uname -m)"
+	OPENWRT_ARCH="$(awk -F'=' '/^OPENWRT_ARCH=/{gsub(/"/,"",$2); split($2,a,"_"); print a[1]}' /etc/os-release 2>/dev/null)"
+}
+
 doupx(){
 	echo "Start running upx. It may take some time..."
 
-	um="$(uname -m)"
-	OPENWRT_ARCH="$(awk -F'=' '/^OPENWRT_ARCH=/{gsub(/"/,"",$2); split($2,a,"_"); print a[1]}' /etc/os-release)"
+	detect_arch
 	case "$um" in
 		i386)    Arch="i386" ;;
 		i686)    Arch="i386"; echo "i686 use $Arch may have bug" ;;
@@ -95,9 +164,22 @@ doupx(){
 	esac
 	upx_ver="$(latest_release_tag upx/upx)"
 	upx_latest_ver="${upx_ver#v}"
-	$downloader /tmp/upx-${upx_latest_ver}-${Arch}_linux.tar.xz "https://github.com/upx/upx/releases/download/v${upx_latest_ver}/upx-${upx_latest_ver}-${Arch}_linux.tar.xz" 2>&1
+	upx_url="https://github.com/upx/upx/releases/download/v${upx_latest_ver}/upx-${upx_latest_ver}-${Arch}_linux.tar.xz"
+	if [ -n "$update_mirror" ]; then
+		agh_download "https://$update_mirror/$upx_url" /tmp/upx-${upx_latest_ver}-${Arch}_linux.tar.xz 2>&1 ||
+			agh_download "$upx_url" /tmp/upx-${upx_latest_ver}-${Arch}_linux.tar.xz 2>&1
+	else
+		agh_download "$upx_url" /tmp/upx-${upx_latest_ver}-${Arch}_linux.tar.xz 2>&1
+	fi
 	#tar xvJf
-	which xz || (opkg list | grep ^xz || opkg update && opkg install xz) || (echo "Failed to install xz, it's required for installing upx." && EXIT 1)
+	which xz || (
+		agh_pkg_update >/dev/null 2>&1
+		if [ "$(agh_pkg_manager)" = "apk" ]; then
+			agh_pkg_install xz-utils || agh_agh_pkg_install xz
+		else
+			agh_pkg_install xz
+		fi
+	) || (echo "Failed to install xz, it's required for installing upx." && EXIT 1)
 	mkdir -p /tmp/upx-${upx_latest_ver}-${Arch}_linux
 	xz -d -c /tmp/upx-${upx_latest_ver}-${Arch}_linux.tar.xz| tar -x -C "/tmp" >/dev/null 2>&1
 	if [ ! -e "/tmp/upx-${upx_latest_ver}-${Arch}_linux/upx" ]; then
@@ -113,8 +195,7 @@ doupdate_core(){
 	rm -rf /tmp/AdGuardHomeupdate/* >/dev/null 2>&1
 	Arch=$(uci -q get AdGuardHome.AdGuardHome.arch)
 	if [ -z "$Arch" ]; then
-	um="$(uname -m)"
-	OPENWRT_ARCH="$(awk -F'=' '/^OPENWRT_ARCH=/{gsub(/"/,"",$2); split($2,a,"_"); print a[1]}' /etc/os-release)"
+	detect_arch
 	case "$um" in
 		i386|i686)     Arch="386" ;;
 		x86_64)        Arch="amd64" ;;
@@ -137,30 +218,39 @@ doupdate_core(){
 	esac
 	fi
 	echo "Start download..."
-	downloadlinks=$(uci get AdGuardHome.AdGuardHome.downloadlinks 2>/dev/null)
-	if [ -z "$downloadlinks" ]; then
-		echo "No download links configured in UCI"
-		EXIT 1
+	# The download URL is built from the resolved latest version and the
+	# detected architecture; the mirror prefix (if any) is added below and
+	# GitHub direct is the fallback.
+	link="https://github.com/AdguardTeam/AdGuardHome/releases/download/${latest_ver}/AdGuardHome_linux_${Arch}.tar.gz"
+	urls="$link"
+	if [ -n "$update_mirror" ]; then
+		urls="https://$update_mirror/$link $link"
 	fi
-	echo "$downloadlinks" | grep -v "^#" >/tmp/AdG_links.txt
-	while read link
-	do
-		[ -n "$link" ] || continue
-		link="${link//\$\{latest_ver\}/$latest_ver}"
-		link="${link//\$\{Arch\}/$Arch}"
-
-		echo "Trying to download from: $link"
-		$downloader /tmp/AdGuardHomeupdate/${link##*/} "$link" 2>&1
+	for url in $urls; do
+		echo "Trying to download from: $url"
+		agh_download "$url" "/tmp/AdGuardHomeupdate/${url##*/}" 2>&1
 		if [ "$?" != "0" ]; then
 			echo "Download failed. Trying next link..."
-			rm -f /tmp/AdGuardHomeupdate/${link##*/}
+			rm -f /tmp/AdGuardHomeupdate/${url##*/}
 		else
-			local success="1"
+			success="1"
+			link="$url"
 			break
 		fi
-	done < "/tmp/AdG_links.txt"
-	rm /tmp/AdG_links.txt
+	done
 	[ -z "$success" ] && echo "All downloads failed." && EXIT 1
+	download_sum=$(sha256sum "/tmp/AdGuardHomeupdate/${link##*/}" | awk '{print $1}')
+	expected_sum=$(fetch_asset_digest "${link##*/}")
+	if [ -n "$expected_sum" ]; then
+		if [ "$download_sum" != "$expected_sum" ]; then
+			echo "SHA256 mismatch: expected $expected_sum, got $download_sum"
+			rm -rf "/tmp/AdGuardHomeupdate"
+			EXIT 1
+		fi
+		echo "SHA256 verified."
+	else
+		echo "SHA256: $download_sum (release digest not available, not verified)"
+	fi
 	if [ "${link##*.}" == "gz" ]; then
 		tar -zxf "/tmp/AdGuardHomeupdate/${link##*/}" -C "/tmp/AdGuardHomeupdate/"
 		if [ ! -e "/tmp/AdGuardHomeupdate/AdGuardHome" ]; then
@@ -194,13 +284,16 @@ doupdate_core(){
 }
 
 EXIT(){
+	agh_lock_release /tmp/AdGuardHome_update.lock
 	[ "$1" != "0" ] && touch /var/run/AdG_update_error
 	exit $1
 }
 
 main(){
-	# Check if already running
-	if pgrep -f "/usr/share/AdGuardHome/update_core.sh" | grep -v "^$$$" > /dev/null; then
+	# A lock directory (see libagh.sh) instead of pgrep: an ancestor shell
+	# whose command line contains the script path (ssh -c, cron) would
+	# match pgrep as well.
+	if ! agh_lock_acquire /tmp/AdGuardHome_update.lock; then
 		echo "A task is already running."
 		exit 2
 	fi

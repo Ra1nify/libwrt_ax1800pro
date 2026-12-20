@@ -277,8 +277,8 @@ msgid "Download log"
 msgstr "下載日誌"
 
 #/cgi-bin/luci/admin/services/AdGuardHome/manual/
-msgid "Use template"
-msgstr "使用範本"
+msgid "Load current config"
+msgstr "載入目前設定"
 
 #hide button
 msgid "Reload config"
@@ -427,3 +427,459 @@ msgstr "無法讀取上游 DNS 檔案"
 
 msgid "Expand to load the upstream DNS file"
 msgstr "展開後載入上游 DNS 檔案"
+
+msgid "AdGuard Home core is not available. Configuration editing is locked until a working core is installed in Core Settings."
+msgstr "AdGuard Home 核心不可用。在核心設定中安裝可用的核心之前，設定編輯已鎖定。"
+
+msgid "Web authentication"
+msgstr "網頁驗證"
+
+msgid "No web user is configured: the AdGuard Home web interface has no authentication. Set a username and password above to create one."
+msgstr "未設定網頁使用者：AdGuard Home 的網頁介面沒有驗證。在上方設定使用者名稱與密碼即可建立。"
+
+msgid "Pin core version"
+msgstr "固定核心版本"
+
+msgid "Optional, for example v0.107.62. When set, the GitHub version check is skipped and this version is downloaded instead. A leading v is added automatically."
+msgstr "可選，例如 v0.107.62。設定後將略過 GitHub 版本檢查並下載該版本，開頭的 v 會自動補上。"
+
+msgid "Invalid version"
+msgstr "版本號無效"
+
+msgid "SHA256 of the core archive"
+msgstr "核心壓縮檔的 SHA256"
+
+msgid "Optional. Verify the downloaded archive before installing it. Leave empty to only print the checksum in the update log."
+msgstr "可選。安裝前校驗下載的壓縮檔。留空則只在更新日誌中顯示校驗值。"
+
+msgid "Invalid SHA256 checksum"
+msgstr "SHA256 校驗值無效"
+
+msgid "Proxy for update checks"
+msgstr "更新檢查代理"
+
+msgid "Optional proxy for update checks and downloads, for example http://127.0.0.1:7890. Supports http, https, socks5 and socks5h. Leave empty to disable."
+msgstr "可選的更新檢查與下載代理，例如 http://127.0.0.1:7890。支援 http、https、socks5 與 socks5h，留空則不使用。"
+
+msgid "Invalid proxy URL, update proxy disabled"
+msgstr "代理位址無效，已停用更新代理"
+
+msgid "GitHub mirror for update checks"
+msgstr "更新檢查的 GitHub 鏡像"
+
+msgid "Used for version checks and downloads. Choose GitHub to connect directly."
+msgstr "用於版本檢查與下載。選擇 GitHub 表示直連。"
+
+msgid "Test mirror latency"
+msgstr "測試鏡像延遲"
+
+msgid "Measures the TCP handshake time and whether the mirror can proxy the GitHub release check; both are shown in parentheses. Requires curl."
+msgstr "測量到各鏡像的 TCP 握手時間以及是否能代理 GitHub 發行檢查，結果在括號中顯示。需要 curl。"
+
+msgid "Test"
+msgstr "測試"
+
+msgid "AdGuard Home configuration file not found"
+msgstr "找不到 AdGuard Home 設定檔"
+
+msgid "Failed to write the configuration candidate"
+msgstr "寫入候選設定失敗"
+
+msgid "AdGuard Home rejected the new configuration, change not applied"
+msgstr "AdGuard Home 拒絕了新設定，修改未生效"
+
+msgid "Failed to write the AdGuard Home configuration"
+msgstr "寫入 AdGuard Home 設定失敗"
+
+msgid "Locked: a working AdGuard Home core is required to edit the upstream DNS takeover settings"
+msgstr "已鎖定：需要可用的 AdGuard Home 核心才能編輯上游 DNS 接管設定"
+
+msgid "Bootstrap DNS"
+msgstr "Bootstrap DNS（引導 DNS）"
+
+msgid "One DNS server per line, used to resolve the hostnames of DoH/DoT/DoQ upstreams. It must not be empty when upstream DNS takeover is enabled."
+msgstr "每行一個 DNS 伺服器，用於解析 DoH/DoT/DoQ 上游的主機名。啟用上游 DNS 接管時不能為空。"
+
+msgid "Upstream mode"
+msgstr "上游模式"
+
+msgid "How queries are distributed over multiple upstream servers"
+msgstr "多個上游伺服器之間的查詢分配方式"
+
+msgid "Default"
+msgstr "預設"
+
+msgid "Load balance"
+msgstr "負載平衡"
+
+msgid "Parallel"
+msgstr "並行"
+
+msgid "Fastest address"
+msgstr "最快位址"
+
+msgid "Fallback DNS"
+msgstr "備用 DNS"
+
+msgid "One DNS server per line, used when the configured upstream servers do not respond"
+msgstr "每行一個 DNS 伺服器，在上游伺服器無回應時使用"
+
+msgid "Private reverse DNS upstreams"
+msgstr "私有反向 DNS 上游"
+
+msgid "One DNS server per line, used to resolve PTR requests for addresses in locally served networks"
+msgstr "每行一個 DNS 伺服器，用於解析本地網段位址的 PTR 請求"
+
+msgid "Test upstream servers"
+msgstr "測試上游伺服器"
+
+msgid "Connect to every upstream in the generated file and show the result. Requires curl."
+msgstr "連線生成檔案中的每個上游並顯示結果。需要 curl。"
+
+msgid "Upstream test results"
+msgstr "上游測試結果"
+
+msgid "Domain list diff"
+msgstr "網域清單差異"
+
+msgid "Export configuration"
+msgstr "匯出設定"
+
+msgid "Download a tar.gz with the UCI configuration, AdGuardHome.yaml, the generated upstream file and the domain list"
+msgstr "下載包含 UCI 設定、AdGuardHome.yaml、生成的上游檔案與網域清單的 tar.gz"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Import configuration"
+msgstr "匯入設定"
+
+msgid "Restore a previously exported archive. The YAML is validated with the core before it is installed."
+msgstr "還原之前匯出的壓縮檔。安裝前會用核心校驗 YAML。"
+
+msgid "Locked: a working AdGuard Home core is required to edit the GFWList settings"
+msgstr "已鎖定：需要可用的 AdGuard Home 核心才能編輯 GFWList 設定"
+
+msgid "Configuration editing is locked until a working AdGuard Home core is available"
+msgstr "在可用的 AdGuard Home 核心就緒之前，設定編輯已鎖定"
+
+msgid "Compares the subscription domain list with the generated upstream DNS file."
+msgstr "比較訂閱網域清單與生成的上游 DNS 檔案。"
+
+msgid "View domain list diff"
+msgstr "檢視網域清單差異"
+
+msgid "Expand to compute the diff"
+msgstr "展開以計算差異"
+
+msgid "Domains in subscription list"
+msgstr "訂閱清單中的網域數"
+
+msgid "Domains in upstream file"
+msgstr "上游檔案中的網域數"
+
+msgid "In list, not in upstream file"
+msgstr "在清單中但不在上游檔案"
+
+msgid "In upstream file, not in list"
+msgstr "在上游檔案中但不在清單"
+
+msgid "Unable to compute the diff"
+msgstr "無法計算差異"
+
+msgid "No test results yet"
+msgstr "尚無測試結果"
+
+msgid "0 disables the limit. Leave empty to use the AdGuard Home default"
+msgstr "0 表示不限速，留空使用 AdGuard Home 預設值"
+
+msgid "Allowed clients"
+msgstr "允許的用戶端"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Confirm import"
+msgstr "確認匯入"
+
+msgid "Connect to every upstream in the generated file and show the result. Requires curl. Runs in the background; reload the page to see the result."
+msgstr "連線生成檔案中的每個上游並顯示結果。需要 curl。測試在背景執行，稍後重新整理頁面查看結果。"
+
+msgid "Custom mirror"
+msgstr "自訂鏡像"
+
+msgid "DNS cache size (bytes)"
+msgstr "DNS 快取大小（位元組）"
+
+msgid "Download speed"
+msgstr "下載速度"
+
+msgid "Downloads the GitHub release page through the selected or custom mirror for up to 8 seconds and shows the average speed. Runs in the background; reload the page to see the result."
+msgstr "透過選中或自訂鏡像下載 GitHub 發行頁最多 8 秒並顯示平均速度。測試在背景執行，稍後重新整理頁面查看結果。"
+
+msgid "Enable DNS cache"
+msgstr "啟用 DNS 快取"
+
+msgid "Filter"
+msgstr "篩選"
+
+msgid "Go duration such as 10s. Leave empty to use the AdGuard Home default"
+msgstr "Go 時長格式，如 10s。留空使用 AdGuard Home 預設值"
+
+msgid "Import preview"
+msgstr "匯入預覽"
+
+msgid "Invalid mirror host"
+msgstr "鏡像主機名無效"
+
+msgid "Leave empty to use the AdGuard Home default"
+msgstr "留空使用 AdGuard Home 預設值"
+
+msgid "Leave unchanged to use the AdGuard Home default"
+msgstr "保持不變則使用 AdGuard Home 預設值"
+
+msgid "Maximum cache TTL (seconds)"
+msgstr "最大快取 TTL（秒）"
+
+msgid "Measures the TCP handshake time and whether the mirror can proxy the GitHub release check; both are shown in parentheses. Requires curl. Runs in the background; reload the page to see the result."
+msgstr "測量到各鏡像的 TCP 握手時間以及是否能代理 GitHub 發行檢查，結果顯示在括號中。需要 curl。測試在背景執行，稍後重新整理頁面查看結果。"
+
+msgid "Minimum cache TTL (seconds)"
+msgstr "最小快取 TTL（秒）"
+
+msgid "No speed test yet"
+msgstr "尚未測速"
+
+msgid "One CIDR per line. Leave empty to use the RFC 6303 defaults"
+msgstr "每行一個 CIDR。留空使用 RFC 6303 預設值"
+
+msgid "One CIDR, IP or ClientID per line. Leave empty to allow every client"
+msgstr "每行一個 CIDR、IP 或 ClientID。留空允許所有用戶端"
+
+msgid "Overrides the selected mirror when set, for example ghproxy.com or https://ghproxy.com"
+msgstr "設定後覆蓋所選鏡像，例如 ghproxy.com 或 https://ghproxy.com"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Private networks"
+msgstr "私有網段"
+
+msgid "Queries per second limit"
+msgstr "每秒查詢數限制"
+
+msgid "Serve DNS-over-HTTP/3"
+msgstr "提供 DNS-over-HTTP/3"
+
+msgid "Test download speed"
+msgstr "測試下載速度"
+
+msgid "Upload an archive above to preview it before importing"
+msgstr "先在上方上傳壓縮檔以預覽，再匯入"
+
+msgid "Upstream timeout"
+msgstr "上游逾時"
+
+msgid "Use private reverse DNS resolvers"
+msgstr "使用私有反向 DNS 解析器"
+
+msgid "DNS Settings"
+msgstr "DNS 設定"
+msgid "Locked: a working AdGuard Home core is required to edit the DNS settings"
+msgstr "已鎖定：需要可用的 AdGuard Home 核心才能編輯 DNS 設定"
+
+msgid "AdGuard Home is not running"
+msgstr "AdGuard Home 未執行"
+msgid "AdGuard Home is not running: start the service before editing the upstream DNS takeover settings"
+msgstr "AdGuard Home 未執行：請先啟動服務再編輯上游 DNS 接管設定"
+
+msgid "AdGuard Home"
+msgstr "AdGuard Home"
+msgid "Archive staged, review the preview and confirm"
+msgstr "封存已暫存，請檢視預覽並確認"
+msgid "Configuration saved"
+msgstr "設定已儲存"
+msgid "Core Update"
+msgstr "核心更新"
+msgid "Core Version"
+msgstr "核心版本"
+msgid "Core update failed, see the log above"
+msgstr "核心更新失敗，見上方日誌"
+msgid "Core update finished"
+msgstr "核心更新完成"
+msgid "DNS-based ad and tracker blocker. Filtering rules are managed in the AdGuard Home web interface; this page manages the core, its updates and the upstream takeover."
+msgstr "基於 DNS 的廣告與追蹤攔截器。過濾規則在 AdGuard Home 網頁介面中管理；本頁負責核心、核心更新與上游接管。"
+msgid "Force Update"
+msgstr "強制更新"
+msgid "Import finished"
+msgstr "匯入完成"
+msgid "Import staging failed"
+msgstr "匯入暫存失敗"
+msgid "Invalid crontab expression"
+msgstr "cron 表達式無效"
+msgid "Invalid proxy URL"
+msgstr "代理位址無效"
+msgid "Mirror test already running"
+msgstr "鏡像測試正在執行"
+msgid "Mirror test started, reload the page to see the results"
+msgstr "鏡像測試已啟動，重新整理頁面查看結果"
+msgid "No usable AdGuard Home core"
+msgstr "沒有可用的 AdGuard Home 核心"
+msgid "Not available"
+msgstr "不可用"
+msgid "Open AdGuard Home"
+msgstr "開啟 AdGuard Home"
+msgid "Please choose a file first"
+msgstr "請先選擇檔案"
+msgid "Reload Service"
+msgstr "重新載入服務"
+msgid "Restart Service"
+msgstr "重新啟動服務"
+msgid "Save & Apply"
+msgstr "儲存並應用"
+msgid "Scheduled maintenance tasks"
+msgstr "排程維護任務"
+msgid "Service"
+msgstr "服務"
+msgid "Speed test already running"
+msgstr "測速正在執行"
+msgid "Speed test started, reload the page to see the result"
+msgstr "測速已啟動，重新整理頁面查看結果"
+msgid "Status"
+msgstr "狀態"
+msgid "Update Core"
+msgstr "更新核心"
+msgid "Upload & Preview"
+msgstr "上傳並預覽"
+msgid "Upstream test started, reload the page to see the results"
+msgstr "上游測試已啟動，重新整理頁面查看結果"
+msgid "Upstream update queued"
+msgstr "上游更新已排隊"
+msgid "Use template / reload to discard unsaved changes"
+msgstr "使用範本/重新整理可捨棄未儲存的修改"
+
+msgid "Applied"
+msgstr "已生效"
+msgid "Config file not found"
+msgstr "設定檔不存在"
+msgid "Core binary is not executable"
+msgstr "核心二進位檔無法執行"
+msgid "Core binary not found"
+msgstr "核心二進位檔不存在"
+msgid "Not running"
+msgstr "未執行"
+msgid "Redirect rules are not applied"
+msgstr "重定向規則未生效"
+msgid "Referenced ipset file not found"
+msgstr "引用的 ipset 檔案不存在"
+msgid "Running"
+msgstr "執行中"
+msgid "Running status"
+msgstr "執行狀態"
+msgid "Service not running"
+msgstr "服務未執行"
+msgid "Working mode"
+msgstr "工作方式"
+
+msgid "After booting, reload the service once when the WAN becomes reachable"
+msgstr "開機後在 WAN 可達時對服務重新載入一次"
+msgid "Core only (no takeover)"
+msgstr "僅執行核心"
+msgid "Custom port (sub-resolver)"
+msgstr "指定埠監聽"
+msgid "Off"
+msgstr "關閉"
+msgid "Off stops the service. The other modes run the core and decide how DNS queries reach it."
+msgstr "關閉將停止服務；其他模式執行核心，並決定 DNS 請求如何到達核心。"
+msgid "Port the core listens on in custom-port mode"
+msgstr "核心在指定埠模式下監聽的埠"
+msgid "Sub-resolver port"
+msgstr "子解析器埠"
+msgid "Wait for network ready on boot"
+msgstr "開機等待網路就緒"
+
+msgid "Core Manager"
+msgstr "核心管理"
+msgid "Latency"
+msgstr "延遲"
+msgid "Mirror"
+msgstr "鏡像"
+msgid "Mirror test results"
+msgstr "鏡像測試結果"
+msgid "Mirror test started"
+msgstr "鏡像測試已啟動"
+msgid "Paths & Logging"
+msgstr "路徑與日誌"
+msgid "Proxy check"
+msgstr "代理檢查"
+msgid "Speed test started"
+msgstr "測速已啟動"
+msgid "Subscription Routing"
+msgstr "訂閱分流"
+msgid "The core itself only loads a static upstream list from its own settings. This section generates upstream_dns_file from subscription URLs and points the core at that file."
+msgstr "核心本身只從自身設定中載入靜態上游清單。此處按訂閱 URL 生成 upstream_dns_file，並讓核心指向該檔案。"
+
+msgid "Backup & Tasks"
+msgstr "備份與任務"
+msgid "DNS-based ad and tracker blocker. Filtering is configured in the AdGuard Home web interface; this page manages the core, updates and service integration."
+msgstr "基於 DNS 的廣告與追蹤攔截器。過濾在 AdGuard Home 網頁介面中設定；本頁管理核心、更新與服務整合。"
+msgid "Downloaded automatically if missing"
+msgstr "缺失時自動下載"
+msgid "Query logs, database and other files"
+msgstr "查詢日誌、資料庫等檔案"
+
+msgid "Core only"
+msgstr "僅執行核心"
+msgid "Mirror tests"
+msgstr "鏡像測試"
+
+msgid "Backup"
+msgstr "備份"
+msgid "Core"
+msgstr "核心"
+msgid "Effective"
+msgstr "生效"
+msgid "Mode"
+msgstr "模式"
+msgid "Not effective"
+msgstr "無效"
+msgid "Open WebUI"
+msgstr "開啟 webui"
+msgid "Paths"
+msgstr "路徑"
+msgid "Raw Config"
+msgstr "原文"
+msgid "Version"
+msgstr "版本"
+
+msgid "Core update"
+msgstr "核心更新"
+
+msgid "Web"
+msgstr "網頁"
+msgid "Ready"
+msgstr "就緒"
+msgid "Web UI unreachable"
+msgstr "網頁無法存取"
+
+msgid "Info"
+msgstr "資訊"
+
+msgid "Sync IPv6 neighbor hosts"
+msgstr "同步 IPv6 鄰居主機名"
+msgid "Map link-local IPv6 clients to their DHCP hostnames in /etc/hosts"
+msgstr "按鄰居表與租約把鏈路本地 IPv6 用戶端對應到 DHCP 主機名（寫入 /etc/hosts）"
+
+msgid "Apply name visibility"
+msgstr "套用名稱可見性"
+msgid "Device name visibility"
+msgstr "裝置名稱可見性"
+msgid "Apply name visibility: reverse DNS via dnsmasq, IPv6 neighbor sync and the loopback client name"
+msgstr "套用名稱可見性：經 dnsmasq 反向解析、IPv6 鄰居同步與環迴用戶端命名"
+
+msgid "Failed: "
+msgstr "失敗："
+msgid "Name visibility applied"
+msgstr "名稱可見性已套用"
+msgid "One-click setup: reverse DNS via dnsmasq, IPv6 neighbor sync and the loopback client name"
+msgstr "一鍵設定：經 dnsmasq 反向解析、IPv6 鄰居同步與環回用戶端命名"
